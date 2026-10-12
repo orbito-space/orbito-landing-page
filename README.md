@@ -3,7 +3,7 @@
 <p align="center">Public marketing & landing site for the ORBITO University ERP platform.<br/>Standalone Vite + React + TypeScript app - shares no code with the frontend app.</p>
 
 <p align="center">
-  <b>Serves</b> <code>/</code> &nbsp;•&nbsp; <b>Dev port</b> <code>5174</code>
+  <b>Serves</b> <code>/</code> &nbsp;•&nbsp; <b>Dev port</b> <code>5173</code>
 </p>
 
 ---
@@ -12,14 +12,14 @@
 
 ```bash
 npm i
-npm run dev      # http://localhost:5174
+npm run dev      # http://localhost:5173 (auto-falls to :5174 if taken)
 ```
 
 ## Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Dev server on `:5174` |
+| `npm run dev` | Dev server on `:5173` (next free port if busy) |
 | `npm run build` | Type-check + production build → `dist/` |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run oxlint |
@@ -27,7 +27,7 @@ npm run dev      # http://localhost:5174
 ## Notes
 
 - All "Sign In" / role buttons navigate to the **frontend app** (`/login`, `/login/:role`)
-- Target frontend URL is set via `VITE_FRONTEND_URL` (see `.env.development` / `.env.production`)
+- Dev defaults to `http://localhost:5173`, prod uses same-origin paths — override via `VITE_FRONTEND_URL` if ever needed
 
 ## Structure
 

@@ -1,7 +1,10 @@
 // Navigation helper for jumping from the landing site to the frontend app.
-// In development the frontend runs on its own dev server (see .env.development).
-// In production both apps are served from the same domain, so paths are relative.
-const FRONTEND_URL = (import.meta.env.VITE_FRONTEND_URL ?? '').replace(/\/$/, '');
+// Dev defaults to the frontend dev server; in production both apps are served
+// from the same domain so paths stay relative. Override via VITE_FRONTEND_URL.
+const FRONTEND_URL = (
+  import.meta.env.VITE_FRONTEND_URL ??
+  (import.meta.env.DEV ? 'http://localhost:5173' : '')
+).replace(/\/$/, '');
 
 // Drop-in replacement for react-router's useNavigate so components can keep
 // calling navigate('/login') while performing a full-page navigation.
