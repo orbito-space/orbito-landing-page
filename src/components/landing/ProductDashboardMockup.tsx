@@ -10,7 +10,7 @@ import {
   Search,
   CheckCircle2,
   Clock,
-  Sparkles,
+  CalendarCheck,
   User,
   ShieldCheck,
   Award,
@@ -28,8 +28,8 @@ export const ProductDashboardMockup: React.FC = () => {
           onClick={() => setActiveTab('student')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'student'
-              ? 'bg-[#4F46E5] text-white shadow-md shadow-indigo-500/20 ring-2 ring-indigo-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-white hover:bg-slate-50 text-[#626B80] border border-[#E5E7EB]'
           }`}
         >
           <User className="w-3.5 h-3.5" />
@@ -40,8 +40,8 @@ export const ProductDashboardMockup: React.FC = () => {
           onClick={() => setActiveTab('faculty')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'faculty'
-              ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20 ring-2 ring-purple-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-white hover:bg-slate-50 text-[#626B80] border border-[#E5E7EB]'
           }`}
         >
           <Award className="w-3.5 h-3.5" />
@@ -52,8 +52,8 @@ export const ProductDashboardMockup: React.FC = () => {
           onClick={() => setActiveTab('coordinator')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'coordinator'
-              ? 'bg-pink-600 text-white shadow-md shadow-pink-500/20 ring-2 ring-pink-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-white hover:bg-slate-50 text-[#626B80] border border-[#E5E7EB]'
           }`}
         >
           <Compass className="w-3.5 h-3.5" />
@@ -64,8 +64,8 @@ export const ProductDashboardMockup: React.FC = () => {
           onClick={() => setActiveTab('admin')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'admin'
-              ? 'bg-[#06B6D4] text-slate-900 shadow-md shadow-cyan-500/20 ring-2 ring-cyan-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-white hover:bg-slate-50 text-[#626B80] border border-[#E5E7EB]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -271,25 +271,14 @@ export const ProductDashboardMockup: React.FC = () => {
                       <span className="text-[10px] text-[#4F46E5] font-bold">5 Registered</span>
                     </div>
 
-                    <div className="space-y-2.5 text-xs">
-                      <div>
-                        <div className="flex items-center justify-between text-[11px] mb-1">
-                          <span className="font-semibold text-slate-800">CSE-401 Deep Learning & Neural Nets</span>
-                          <span className="font-mono font-bold text-emerald-600">88.0% (22/25)</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-emerald-500 rounded-full w-[88%]" />
-                        </div>
+                    <div className="space-y-0 text-xs divide-y divide-slate-100">
+                      <div className="flex items-center justify-between py-2">
+                        <span className="font-semibold text-slate-700">CSE-401 Deep Learning &amp; Neural Nets</span>
+                        <span className="font-mono font-bold text-emerald-600 shrink-0 ml-3">88% · 22/25</span>
                       </div>
-
-                      <div>
-                        <div className="flex items-center justify-between text-[11px] mb-1">
-                          <span className="font-semibold text-slate-800">CSE-405 Cloud Computing Architecture</span>
-                          <span className="font-mono font-bold text-[#4F46E5]">85.0% (17/20)</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-[#4F46E5] rounded-full w-[85%]" />
-                        </div>
+                      <div className="flex items-center justify-between py-2">
+                        <span className="font-semibold text-slate-700">CSE-405 Cloud Computing Architecture</span>
+                        <span className="font-mono font-bold text-[#4F46E5] shrink-0 ml-3">85% · 17/20</span>
                       </div>
                     </div>
                   </div>
@@ -392,7 +381,7 @@ export const ProductDashboardMockup: React.FC = () => {
                 {/* Recent Activity */}
                 <div className="p-3 bg-white rounded-xl border border-[#E5E7EB] flex items-center justify-between text-[11px] text-[#626B80]">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+                    <CalendarCheck className="w-3.5 h-3.5 text-[#626B80] shrink-0" />
                     <span>Venue sanctioned for HackSharda 2026 at Central Auditorium</span>
                   </div>
                   <span className="font-mono text-slate-400">45 min ago</span>

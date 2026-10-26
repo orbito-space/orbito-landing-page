@@ -179,3 +179,357 @@ body {
   border-color: #CBD5E1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
 }
+
+/* ===================================================
+   ORBITO BUTTON DESIGN SYSTEM
+   Premium, production-ready button variants
+   =================================================== */
+
+/* --- Base Button Reset & Foundation --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle shimmer sweep on hover (for primary buttons) */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+/* --- Sizes --- */
+.btn-sm {
+  font-size: 11px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  gap: 5px;
+}
+.btn-md {
+  font-size: 13px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  gap: 6px;
+}
+.btn-lg {
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  gap: 8px;
+}
+
+/* --- PRIMARY: vibrant indigo-to-purple gradient --- */
+.btn-primary {
+  background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 100%);
+  color: #fff;
+  box-shadow:
+    0 1px 3px rgba(79, 70, 229, 0.35),
+    0 4px 12px rgba(79, 70, 229, 0.2),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4338CA 0%, #5B21B6 100%);
+  box-shadow:
+    0 2px 6px rgba(79, 70, 229, 0.45),
+    0 8px 20px rgba(79, 70, 229, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  transform: translateY(-1.5px);
+}
+.btn-primary:active {
+  transform: translateY(0.5px) scale(0.985);
+  box-shadow:
+    0 1px 3px rgba(79, 70, 229, 0.25),
+    0 2px 6px rgba(79, 70, 229, 0.18);
+}
+.btn-primary:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 4px rgba(79, 70, 229, 0.18),
+    0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+/* --- SECONDARY: subtle tinted surface with border --- */
+.btn-secondary {
+  background: rgba(79, 70, 229, 0.07);
+  color: #4F46E5;
+  border: 1.5px solid rgba(79, 70, 229, 0.25);
+  box-shadow: 0 1px 3px rgba(21, 23, 43, 0.04);
+}
+.btn-secondary:hover {
+  background: rgba(79, 70, 229, 0.13);
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow:
+    0 2px 8px rgba(79, 70, 229, 0.12),
+    0 1px 3px rgba(21, 23, 43, 0.06);
+  transform: translateY(-1px);
+}
+.btn-secondary:active {
+  transform: translateY(0.5px) scale(0.988);
+  background: rgba(79, 70, 229, 0.18);
+}
+.btn-secondary:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+}
+
+/* --- OUTLINE: clean border, transparent bg --- */
+.btn-outline {
+  background: transparent;
+  color: #15172B;
+  border: 1.5px solid #D1D5DB;
+  box-shadow: 0 1px 2px rgba(21, 23, 43, 0.03);
+}
+.btn-outline:hover {
+  background: #F8FAFC;
+  border-color: #4F46E5;
+  color: #4F46E5;
+  box-shadow:
+    0 2px 8px rgba(79, 70, 229, 0.1),
+    0 1px 3px rgba(21, 23, 43, 0.04);
+  transform: translateY(-1px);
+}
+.btn-outline:active {
+  transform: translateY(0.5px) scale(0.988);
+  background: rgba(79, 70, 229, 0.05);
+}
+.btn-outline:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+}
+
+/* --- GHOST: transparent, minimal footprint --- */
+.btn-ghost {
+  background: transparent;
+  color: #626B80;
+  border: 1.5px solid transparent;
+}
+.btn-ghost:hover {
+  background: rgba(21, 23, 43, 0.05);
+  color: #15172B;
+  border-color: transparent;
+}
+.btn-ghost:active {
+  transform: scale(0.97);
+  background: rgba(21, 23, 43, 0.08);
+}
+.btn-ghost:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+}
+
+/* --- GHOST INDIGO: indigo-tinted for nav and link-style actions --- */
+.btn-ghost-indigo {
+  background: transparent;
+  color: #4F46E5;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+}
+.btn-ghost-indigo:hover {
+  background: rgba(79, 70, 229, 0.08);
+  color: #4338CA;
+}
+.btn-ghost-indigo:active {
+  transform: scale(0.97);
+}
+.btn-ghost-indigo:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+}
+
+/* --- CTA SPECIAL: luminous gradient with stronger glow --- */
+.btn-cta {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #06B6D4 100%);
+  background-size: 200% auto;
+  color: #fff;
+  box-shadow:
+    0 2px 8px rgba(79, 70, 229, 0.4),
+    0 8px 24px rgba(79, 70, 229, 0.25),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  transition:
+    background-position 0.4s ease,
+    box-shadow 0.22s ease,
+    transform 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-cta:hover {
+  background-position: right center;
+  box-shadow:
+    0 4px 14px rgba(79, 70, 229, 0.55),
+    0 12px 30px rgba(79, 70, 229, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+.btn-cta:active {
+  transform: translateY(0.5px) scale(0.985);
+  box-shadow:
+    0 2px 6px rgba(79, 70, 229, 0.3),
+    0 4px 10px rgba(79, 70, 229, 0.2);
+}
+.btn-cta:focus-visible {
+  outline: 2.5px solid #7C3AED;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 5px rgba(124, 58, 237, 0.2),
+    0 8px 24px rgba(79, 70, 229, 0.3);
+}
+
+/* --- ICON BUTTON: square/circle icon-only actions --- */
+.btn-icon {
+  background: transparent;
+  color: #626B80;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 7px;
+}
+.btn-icon:hover {
+  background: rgba(21, 23, 43, 0.06);
+  color: #15172B;
+}
+.btn-icon:active {
+  transform: scale(0.9);
+}
+.btn-icon:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 3px;
+}
+
+/* --- PILL CHIP: filter/tag pill buttons --- */
+.btn-pill {
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border: 1.5px solid #E5E7EB;
+  background: #F8FAFC;
+  color: #626B80;
+}
+.btn-pill:hover {
+  background: #F0EDFF;
+  border-color: rgba(79, 70, 229, 0.4);
+  color: #4F46E5;
+}
+.btn-pill:active {
+  transform: scale(0.94);
+}
+.btn-pill.active,
+.btn-pill[aria-pressed="true"] {
+  background: #4F46E5;
+  color: #fff;
+  border-color: #4F46E5;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+.btn-pill:focus-visible {
+  outline: 2.5px solid #4F46E5;
+  outline-offset: 2px;
+}
+
+/* --- ROLE-SPECIFIC VARIANTS: match role card accents --- */
+.btn-role-student {
+  background: #F0F0FF;
+  color: #4F46E5;
+  border: 1.5px solid rgba(79, 70, 229, 0.2);
+}
+.btn-role-student:hover {
+  background: #4F46E5;
+  color: #fff;
+  border-color: #4F46E5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  transform: translateY(-1.5px);
+}
+
+.btn-role-faculty {
+  background: #F5F0FF;
+  color: #7C3AED;
+  border: 1.5px solid rgba(124, 58, 237, 0.2);
+}
+.btn-role-faculty:hover {
+  background: #7C3AED;
+  color: #fff;
+  border-color: #7C3AED;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+  transform: translateY(-1.5px);
+}
+
+.btn-role-coordinator {
+  background: #FFF0F6;
+  color: #DB2777;
+  border: 1.5px solid rgba(219, 39, 119, 0.2);
+}
+.btn-role-coordinator:hover {
+  background: #DB2777;
+  color: #fff;
+  border-color: #DB2777;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+  transform: translateY(-1.5px);
+}
+
+.btn-role-admin {
+  background: #F0FAFB;
+  color: #0891B2;
+  border: 1.5px solid rgba(8, 145, 178, 0.2);
+}
+.btn-role-admin:hover {
+  background: #0891B2;
+  color: #fff;
+  border-color: #0891B2;
+  box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+  transform: translateY(-1.5px);
+}
+
+/* --- DISABLED STATE (all variants) --- */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn:disabled::after,
+.btn[aria-disabled="true"]::after {
+  display: none;
+}
+
+/* --- Reduced Motion Overrides --- */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none !important;
+  }
+  .btn::after {
+    display: none;
+  }
+}

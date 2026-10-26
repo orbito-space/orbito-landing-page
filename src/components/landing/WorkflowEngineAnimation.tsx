@@ -11,11 +11,11 @@ export const WorkflowEngineAnimation: React.FC = () => {
   const [selectedExample, setSelectedExample] = useState(0);
 
   const STAGES = [
-    { title: 'Submitted', desc: 'Digital request registered with student ID verification', icon: FileText, color: 'bg-blue-600', text: 'text-blue-600' },
-    { title: 'Under Review', desc: 'Assigned to course instructor or departmental coordinator', icon: Clock, color: 'bg-amber-600', text: 'text-amber-600' },
-    { title: 'Verification', desc: 'Biometric records, logbook & audit ledger cross-validation', icon: ShieldCheck, color: 'bg-purple-600', text: 'text-purple-600' },
-    { title: 'Approved', desc: 'Formal authorization by Head of Dept or Academic Dean', icon: CheckCircle2, color: 'bg-indigo-600', text: 'text-indigo-600' },
-    { title: 'Completed', desc: 'Signed digital certificate or official ledger update released', icon: FileCheck2, color: 'bg-emerald-600', text: 'text-emerald-600' }
+    { title: 'Submitted', desc: 'Digital request registered with student ID verification', icon: FileText },
+    { title: 'Under Review', desc: 'Assigned to course instructor or departmental coordinator', icon: Clock },
+    { title: 'Verification', desc: 'Biometric records, logbook & audit ledger cross-validation', icon: ShieldCheck },
+    { title: 'Approved', desc: 'Formal authorization by Head of Dept or Academic Dean', icon: CheckCircle2 },
+    { title: 'Completed', desc: 'Signed digital certificate or official ledger update released', icon: FileCheck2 }
   ];
 
   const EXAMPLES = [
@@ -81,10 +81,10 @@ export const WorkflowEngineAnimation: React.FC = () => {
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5E7EB] shadow-[0_10px_35px_rgba(21,23,43,0.05)] space-y-8">
       {/* 5-Stage Stepper Header */}
       <div className="relative pt-4 pb-2">
-        {/* Progress Background Line */}
-        <div className="hidden md:block absolute top-9 left-12 right-12 h-0.5 bg-slate-200 z-0">
+        {/* Progress Track Line */}
+        <div className="hidden md:block absolute top-9 left-12 right-12 h-px bg-slate-200 z-0">
           <div
-            className="h-full bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-600 transition-all duration-500 ease-out"
+            className="h-full bg-[#4F46E5] transition-all duration-500 ease-out"
             style={{ width: `${(activeReq.currentStage / (STAGES.length - 1)) * 100}%` }}
           />
         </div>
@@ -99,13 +99,13 @@ export const WorkflowEngineAnimation: React.FC = () => {
             return (
               <div key={idx} className="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
                 <div
-                  className={`w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-all shadow-xs shrink-0 ${
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0 ${
                     isPassed
-                      ? `${stg.color} ring-4 ring-slate-50`
-                      : 'bg-slate-200 text-slate-400'
-                  } ${isCurrent ? 'scale-110 shadow-md ring-indigo-200 ring-4' : ''}`}
+                      ? 'bg-[#4F46E5] text-white shadow-sm ring-2 ring-[#4F46E5]/15'
+                      : 'bg-slate-100 text-slate-400'
+                  } ${isCurrent ? 'ring-4 ring-[#4F46E5]/20 shadow-md' : ''}`}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4.5 h-4.5" />
                 </div>
                 <div className="min-w-0">
                   <span

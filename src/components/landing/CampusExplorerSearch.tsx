@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useAppNavigate as useNavigate } from '../../lib/navigation';
-import { Search, MapPin, Clock, ArrowRight, X, Phone, Mail } from 'lucide-react';
+import { Search, MapPin, Clock, ArrowRight, X, Phone, Mail, Bot, Monitor, Library, FileText, Briefcase, Users, CreditCard, HeartPulse, GraduationCap, Building2 } from 'lucide-react';
 import { CAMPUS_DIRECTORY } from '../../data/campusDirectory';
 import { CampusDirectoryEntry } from '../../types';
 
@@ -50,17 +50,18 @@ export const CampusExplorerSearch: React.FC = () => {
     }).slice(0, 6);
   }, [searchQuery, directory]);
 
-  const getEmoji = (name: string, category?: string) => {
+  const getIcon = (name: string, category?: string) => {
     const n = name.toLowerCase();
-    if (n.includes('ai lab') || n.includes('artificial intelligence')) return '🤖';
-    if (n.includes('computer science') || n.includes('cse')) return '💻';
-    if (n.includes('library')) return '📚';
-    if (n.includes('examination') || n.includes('coe')) return '📝';
-    if (n.includes('placement')) return '💼';
-    if (n.includes('student welfare') || n.includes('dsw')) return '🤝';
-    if (n.includes('accounts') || n.includes('finance')) return '💳';
-    if (n.includes('medical')) return '🏥';
-    return category === 'Academic' ? '🎓' : '🏛️';
+    const cls = 'w-4 h-4';
+    if (n.includes('ai lab') || n.includes('artificial intelligence')) return <Bot className={cls} />;
+    if (n.includes('computer science') || n.includes('cse')) return <Monitor className={cls} />;
+    if (n.includes('library')) return <Library className={cls} />;
+    if (n.includes('examination') || n.includes('coe')) return <FileText className={cls} />;
+    if (n.includes('placement')) return <Briefcase className={cls} />;
+    if (n.includes('student welfare') || n.includes('dsw')) return <Users className={cls} />;
+    if (n.includes('accounts') || n.includes('finance')) return <CreditCard className={cls} />;
+    if (n.includes('medical')) return <HeartPulse className={cls} />;
+    return category === 'Academic' ? <GraduationCap className={cls} /> : <Building2 className={cls} />;
   };
 
   return (
@@ -87,7 +88,7 @@ export const CampusExplorerSearch: React.FC = () => {
 
         <button
           onClick={() => navigate('/student/directory')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-xs shadow-indigo-500/20 transition-all shrink-0 self-start md:self-auto"
+          className="btn btn-primary btn-sm shrink-0 self-start md:self-auto"
         >
           <span>Open Full Directory</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -108,7 +109,8 @@ export const CampusExplorerSearch: React.FC = () => {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+              className="btn btn-icon absolute right-4 top-1/2 -translate-y-1/2"
+              aria-label="Clear search"
             >
               <X className="w-4 h-4" />
             </button>
@@ -124,10 +126,9 @@ export const CampusExplorerSearch: React.FC = () => {
             <button
               key={idx}
               onClick={() => setSearchQuery(pill)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
-                searchQuery.toLowerCase() === pill.toLowerCase()
-                  ? 'bg-[#4F46E5] text-white border-[#4F46E5] shadow-2xs'
-                  : 'bg-slate-50 hover:bg-slate-100 text-[#626B80] border-[#E5E7EB]'
+              aria-pressed={searchQuery.toLowerCase() === pill.toLowerCase()}
+              className={`btn btn-pill ${
+                searchQuery.toLowerCase() === pill.toLowerCase() ? 'active' : ''
               }`}
             >
               {pill}
@@ -147,7 +148,9 @@ export const CampusExplorerSearch: React.FC = () => {
             <div>
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-lg">{getEmoji(item.name, item.category)}</span>
+                  <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 text-[#4F46E5] flex items-center justify-center shrink-0">
+                    {getIcon(item.name, item.category)}
+                  </div>
                   <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/70">
                     {item.type}
                   </span>
@@ -203,7 +206,7 @@ export const CampusExplorerSearch: React.FC = () => {
         <span>Sample Campus Data: Provided as functional demonstration data for the university operating platform.</span>
         <button
           onClick={() => navigate('/student/directory')}
-          className="font-bold text-[#4F46E5] hover:underline flex items-center gap-1 shrink-0"
+          className="btn btn-ghost-indigo btn-sm shrink-0"
         >
           <span>View All Campus Directory</span>
           <ArrowRight className="w-3 h-3" />
