@@ -1,6 +1,6 @@
-<h1 align="center">ORBITO - Landing Page</h1>
+<h1 align="center">ORBITO INTELLIGENCE</h1>
 
-<p align="center">Public marketing & landing site for the ORBITO University ERP platform.<br/>Standalone Vite + React + TypeScript app - shares no code with the frontend app.</p>
+<p align="center">Public marketing & landing site for ORBITO INTELLIGENCE.<br/>Tagline: Organisations to Operations.</p>
 
 <p align="center">
   <b>Serves</b> <code>/</code> &nbsp;•&nbsp; <b>Dev port</b> <code>5173</code>

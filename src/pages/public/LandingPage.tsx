@@ -86,6 +86,50 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, className = '', onClick }
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const faqs = [
+    {
+      question: 'What is ORBITO INTELLIGENCE?',
+      answer: 'ORBITO INTELLIGENCE aims to build integrated software products that connect organisational information, workflows, and operations into a more coherent operating model.'
+    },
+    {
+      question: 'What does “Organisations to Operations” mean?',
+      answer: 'It expresses the goal of helping organisations translate their objectives into connected, efficient, and informed operations that are easier to manage and improve.'
+    },
+    {
+      question: 'What problem is ORBITO INTELLIGENCE trying to solve?',
+      answer: 'Many organisations rely on disconnected systems, spreadsheets, and manual coordination. ORBITO INTELLIGENCE aims to reduce that fragmentation by connecting information and workflows more intelligently.'
+    },
+    {
+      question: 'What is the vision of ORBITO INTELLIGENCE?',
+      answer: 'To transform fragmented processes into connected, intelligent operational ecosystems that support clarity, informed decisions, and sustainable growth.'
+    },
+    {
+      question: 'What is the mission of ORBITO INTELLIGENCE?',
+      answer: 'To make powerful operational software more accessible through adaptable, well-engineered platforms that reduce the burden of building and maintaining complex systems.'
+    },
+    {
+      question: 'Who can benefit from ORBITO’s approach?',
+      answer: 'Organisations seeking better-connected operations can benefit, particularly educational institutions and other resource-constrained institutions that need practical and scalable operating software.'
+    },
+    {
+      question: 'How can connected systems improve operations?',
+      answer: 'Better-connected information and workflows can reduce manual coordination, make information easier to use, and support better-informed decisions across teams and functions.'
+    },
+    {
+      question: 'Is ORBITO INTELLIGENCE a single product or a broader initiative?',
+      answer: 'It is best understood as an initiative focused on integrated software products and platforms, rather than a single fixed product or feature set.'
+    },
+    {
+      question: 'Does ORBITO INTELLIGENCE use AI or automation?',
+      answer: 'The documented focus is on turning organisational information into useful insights and streamlining workflows. The public material does not specify concrete AI capabilities or integrations beyond that direction.'
+    },
+    {
+      question: 'How can I learn more about ORBITO INTELLIGENCE?',
+      answer: 'You can explore the About page for the company vision, mission, and philosophy, or continue through the existing platform experience to understand the broader ORBITO ecosystem.'
+    }
+  ];
 
   // Four Roles Definition as requested by prompt
   const ROLES = [
@@ -176,11 +220,11 @@ export const LandingPage: React.FC = () => {
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-heading font-extrabold text-lg tracking-tight text-[#15172B] block leading-none">
-                ORBITO
+              <span className="font-heading font-extrabold text-[15px] tracking-tight text-[#15172B] block leading-none">
+                ORBITO INTELLIGENCE
               </span>
-              <span className="text-[9px] font-bold text-[#4F46E5] tracking-wider uppercase block mt-0.5">
-                Campus OS
+              <span className="text-[9px] font-bold text-[#4F46E5] tracking-[0.18em] uppercase block mt-0.5">
+                Organisations to Operations
               </span>
             </div>
           </div>
@@ -191,7 +235,7 @@ export const LandingPage: React.FC = () => {
             <a href="#academics" className="hover:text-[#4F46E5] transition-colors">Academics</a>
             <a href="#campus" className="hover:text-[#4F46E5] transition-colors">Campus</a>
             <a href="#workflows" className="hover:text-[#4F46E5] transition-colors">Workflows</a>
-            <a href="#about" className="hover:text-[#4F46E5] transition-colors">About</a>
+            <a href="/about" className="hover:text-[#4F46E5] transition-colors">About</a>
           </nav>
 
           {/* Right Action Buttons: Sign In, Get Started */}
@@ -229,7 +273,7 @@ export const LandingPage: React.FC = () => {
               <a href="#academics" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Academics</a>
               <a href="#campus" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Campus</a>
               <a href="#workflows" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Workflows</a>
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
+              <a href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
               <button
@@ -277,13 +321,13 @@ export const LandingPage: React.FC = () => {
               Bring academics, campus services, events, and university operations together in one connected platform.
             </p>
 
-            {/* Primary Action Buttons: Explore ORBITO & Sign In */}
+            {/* Primary Action Buttons: Explore ORBITO INTELLIGENCE & Sign In */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
                 href="#showcase"
                 className="btn btn-cta btn-lg"
               >
-                <span>Explore ORBITO</span>
+                <span>Explore ORBITO INTELLIGENCE</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -379,6 +423,7 @@ export const LandingPage: React.FC = () => {
                     </p>
                   </div>
 
+<<<<<<< Updated upstream
                   <div className="pt-3.5 border-t border-slate-100">
                     <button
                       type="button"
@@ -388,6 +433,8 @@ export const LandingPage: React.FC = () => {
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
+=======
+>>>>>>> Stashed changes
                 </div>
               </TiltCard>
             );
@@ -590,6 +637,52 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* 9. FOOTER */}
+      <section className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+        <div className="rounded-[32px] border border-slate-200 bg-white shadow-[0_18px_40px_rgba(15,23,42,0.04)] overflow-hidden">
+          <div className="px-6 py-8 md:px-10 md:py-12">
+            <div className="mx-auto max-w-3xl text-center space-y-4">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#4F46E5]">Frequently Asked Questions</p>
+              <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#15172B] leading-tight">
+                Everything you need to know about ORBITO INTELLIGENCE
+              </h2>
+              <p className="text-sm md:text-base text-[#4B5563] leading-7">
+                A clearer look at the organisation, mission, and thinking behind connected operations.
+              </p>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              {faqs.map((item, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div key={item.question} className="rounded-2xl border border-slate-200 bg-slate-50/70">
+                    <button
+                      type="button"
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${index}`}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                    >
+                      <span className="text-sm md:text-base font-bold text-[#15172B]">{item.question}</span>
+                      <span className={`flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-[#4F46E5] transition-transform ${isOpen ? 'rotate-45' : ''}`}>
+                        +
+                      </span>
+                    </button>
+                    <div
+                      id={`faq-panel-${index}`}
+                      className={`grid transition-all duration-200 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="px-5 pb-4 pt-0 text-sm md:text-base leading-7 text-[#4B5563]">{item.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer id="about" className="border-t border-[#E5E7EB] bg-white py-12 px-6 text-xs text-[#626B80]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
           {/* Col 1: Brand & Identity */}
@@ -598,13 +691,10 @@ export const LandingPage: React.FC = () => {
               <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
-              <span className="font-heading font-extrabold text-base text-[#15172B]">ORBITO</span>
+              <span className="font-heading font-extrabold text-base text-[#15172B]">ORBITO INTELLIGENCE</span>
             </div>
             <p className="text-xs text-[#626B80] leading-relaxed max-w-sm">
-              Unified University Digital Operating Platform connecting student academics, faculty instruction, approvals, and administration.
-            </p>
-            <p className="text-[11px] text-slate-400 font-mono">
-              Designed as a final-year B.Tech CSE enterprise reference implementation.
+              Connected operational software for modern organisations, built to turn fragmented processes into clearer and more efficient operations.
             </p>
           </div>
 
@@ -643,11 +733,19 @@ export const LandingPage: React.FC = () => {
         </div>
 
         <div className="max-w-7xl mx-auto pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
-          <p>© 2026 ORBITO Platform • Sharda University Enterprise ERP Reference.</p>
+          <p>© 2026 ORBITO INTELLIGENCE • Organisations to Operations.</p>
           <div className="flex items-center gap-4">
+<<<<<<< Updated upstream
             <span className="text-slate-400">Knowledge Park III, Greater Noida</span>
             <button onClick={() => navigate('/login')} className="btn btn-secondary" style={{fontSize:'11px', padding:'4px 10px', borderRadius:'8px'}}>
               Single Sign-On
+=======
+            <a href="/about" className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
+              About ORBITO
+            </a>
+            <button onClick={() => navigate('/login')} className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
+              Sign In
+>>>>>>> Stashed changes
             </button>
           </div>
         </div>
