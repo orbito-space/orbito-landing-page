@@ -206,6 +206,8 @@ export const LandingPage: React.FC = () => {
     { title: 'Student Profile and Skills', desc: 'Verified academic credentials, coding profiles, and validated skills', icon: GraduationCap }
   ];
 
+  const ecosystemGridClassName = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5';
+
   return (
     <div className="min-h-screen bg-[#F7F8FC] text-[#15172B] font-sans overflow-x-hidden selection:bg-indigo-500/20 selection:text-indigo-900">
       {/* 1. STICKY TOP NAVIGATION */}
@@ -423,7 +425,6 @@ export const LandingPage: React.FC = () => {
                     </p>
                   </div>
 
-<<<<<<< Updated upstream
                   <div className="pt-3.5 border-t border-slate-100">
                     <button
                       type="button"
@@ -433,8 +434,6 @@ export const LandingPage: React.FC = () => {
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
-=======
->>>>>>> Stashed changes
                 </div>
               </TiltCard>
             );
@@ -466,7 +465,7 @@ export const LandingPage: React.FC = () => {
             UNIVERSITY ECOSYSTEM
           </span>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#15172B]">
-            21+ Modules Connecting Every Department
+            21+ Features Connecting Every Department
           </h2>
           <p className="text-xs sm:text-sm text-[#626B80]">
             Structured information architecture designed for high-availability university digital operations.
@@ -482,7 +481,7 @@ export const LandingPage: React.FC = () => {
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({academicModules.length} Modules)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className={ecosystemGridClassName}>
               {academicModules.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -509,7 +508,7 @@ export const LandingPage: React.FC = () => {
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({campusModules.length} Modules)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className={ecosystemGridClassName}>
               {campusModules.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -536,7 +535,7 @@ export const LandingPage: React.FC = () => {
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({operationsModules.length} Modules)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className={ecosystemGridClassName}>
               {operationsModules.map((item, idx) => {
                 const Icon = item.icon;
                 return (
@@ -735,17 +734,15 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
           <p>© 2026 ORBITO INTELLIGENCE • Organisations to Operations.</p>
           <div className="flex items-center gap-4">
-<<<<<<< Updated upstream
-            <span className="text-slate-400">Knowledge Park III, Greater Noida</span>
-            <button onClick={() => navigate('/login')} className="btn btn-secondary" style={{fontSize:'11px', padding:'4px 10px', borderRadius:'8px'}}>
-              Single Sign-On
-=======
             <a href="/about" className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
               About ORBITO
             </a>
+            <span className="text-slate-400">Knowledge Park III, Greater Noida</span>
+            <button onClick={() => navigate('/login')} className="btn btn-secondary" style={{fontSize:'11px', padding:'4px 10px', borderRadius:'8px'}}>
+              Single Sign-On
+            </button>
             <button onClick={() => navigate('/login')} className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
               Sign In
->>>>>>> Stashed changes
             </button>
           </div>
         </div>
