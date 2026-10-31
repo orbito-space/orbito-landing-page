@@ -195,7 +195,7 @@ export const LandingPage: React.FC = () => {
             <a href="#academics" className="hover:text-[#4F46E5] transition-colors">Academics</a>
             <a href="#campus" className="hover:text-[#4F46E5] transition-colors">Campus</a>
             <a href="#workflows" className="hover:text-[#4F46E5] transition-colors">Workflows</a>
-            <a href="#about" className="hover:text-[#4F46E5] transition-colors">About</a>
+            <a href="/about" className="hover:text-[#4F46E5] transition-colors">About</a>
           </nav>
 
           {/* Right Action Buttons: Sign In, Get Started */}
@@ -233,7 +233,7 @@ export const LandingPage: React.FC = () => {
               <a href="#academics" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Academics</a>
               <a href="#campus" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Campus</a>
               <a href="#workflows" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Workflows</a>
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
+              <a href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
               <button
@@ -423,7 +423,7 @@ export const LandingPage: React.FC = () => {
             UNIVERSITY ECOSYSTEM
           </span>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#15172B]">
-            21+ Modules Connecting Every Department
+            21+ Features Connecting Every Department
           </h2>
           <p className="text-xs sm:text-sm text-[#626B80]">
             Structured information architecture designed for high-availability university digital operations.
@@ -445,7 +445,7 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-indigo-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
+                    className="h-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-indigo-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
                   >
                     <div className="w-8 h-8 rounded-lg bg-indigo-50 text-[#4F46E5] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon className="w-4 h-4" />
@@ -466,13 +466,13 @@ export const LandingPage: React.FC = () => {
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({campusModules.length} Modules)</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {campusModules.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-purple-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
+                    className="h-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-purple-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
                   >
                     <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#7C3AED] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon className="w-4 h-4" />
@@ -499,7 +499,7 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-cyan-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
+                    className="h-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-cyan-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
                   >
                     <div className="w-8 h-8 rounded-lg bg-cyan-50 text-[#06B6D4] flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon className="w-4 h-4" />
