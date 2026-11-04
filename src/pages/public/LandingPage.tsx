@@ -171,22 +171,19 @@ export const LandingPage: React.FC = () => {
       {/* 1. STICKY TOP NAVIGATION */}
       <header className="sticky top-0 z-50 h-16 bg-white/85 backdrop-blur-md border-b border-[#E5E7EB] transition-all">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-          {/* Brand Left: ORBITO symbol + wordmark */}
+          {/* Brand Left: ORBITO INTELLIGENCE logo and tagline */}
           <div
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-3 cursor-pointer group select-none"
           >
-            <div className="w-8 h-8 rounded-xl bg-linear-to-br from-[#4F46E5] to-[#7C3AED] flex items-center justify-center text-white shadow-xs shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="font-heading font-extrabold text-lg tracking-tight text-[#15172B] block leading-none">
-                ORBITO
-              </span>
-              <span className="text-[9px] font-bold text-[#4F46E5] tracking-wider uppercase block mt-0.5">
-                Campus OS
-              </span>
-            </div>
+            <img
+              src="/orbito-logo.png"
+              alt="ORBITO INTELLIGENCE"
+              className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+            <span className="max-w-[118px] border-l border-[#E5E7EB] pl-2 text-[10px] font-semibold leading-tight text-[#626B80]">
+              Organisations to Operations
+            </span>
           </div>
 
           {/* Center Links (Desktop): Platform, Academics, Campus, Workflows, About */}
@@ -287,7 +284,7 @@ export const LandingPage: React.FC = () => {
                 href="#showcase"
                 className="px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-md shadow-indigo-500/25 hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
               >
-                <span>Explore ORBITO</span>
+                <span>Explore ORBITO INTELLIGENCE</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -561,7 +558,7 @@ export const LandingPage: React.FC = () => {
               <div className="w-3.5 h-3.5 rounded-full border border-[#4F46E5] border-dashed animate-spin-slow flex items-center justify-center">
                 <span className="w-1 h-1 rounded-full bg-[#4F46E5]"></span>
               </div>
-              <span>ORBITO ENTERPRISE PLATFORM</span>
+              <span>ORBITO INTELLIGENCE</span>
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#15172B] tracking-tight">
@@ -599,16 +596,14 @@ export const LandingPage: React.FC = () => {
           {/* Col 1: Brand & Identity */}
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
-              <span className="font-heading font-extrabold text-base text-[#15172B]">ORBITO</span>
+              <img
+                src="/orbito-logo.png"
+                alt="ORBITO INTELLIGENCE"
+                className="w-28 h-auto object-contain"
+              />
             </div>
-            <p className="text-xs text-[#626B80] leading-relaxed max-w-sm">
-              Unified University Digital Operating Platform connecting student academics, faculty instruction, approvals, and administration.
-            </p>
-            <p className="text-[11px] text-slate-400 font-mono">
-              Designed as a final-year B.Tech CSE enterprise reference implementation.
+            <p className="text-xs font-semibold text-[#626B80] leading-relaxed max-w-sm">
+              Organisations to Operations
             </p>
           </div>
 
@@ -647,7 +642,7 @@ export const LandingPage: React.FC = () => {
         </div>
 
         <div className="max-w-7xl mx-auto pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
-          <p>© 2026 ORBITO Platform • Sharda University Enterprise ERP Reference.</p>
+          <p>© 2026 ORBITO INTELLIGENCE.</p>
           <div className="flex items-center gap-4">
             <span className="text-slate-400">Knowledge Park III, Greater Noida</span>
             <button onClick={() => navigate('/login')} className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
