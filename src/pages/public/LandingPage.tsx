@@ -37,6 +37,7 @@ import {
 import { ProductDashboardMockup } from '../../components/landing/ProductDashboardMockup';
 import { CampusExplorerSearch } from '../../components/landing/CampusExplorerSearch';
 import { WorkflowEngineAnimation } from '../../components/landing/WorkflowEngineAnimation';
+import { ContactSection } from '../../components/landing/ContactSection';
 
 // Interactive 3D Tilt Card wrapper
 interface TiltCardProps {
@@ -195,6 +196,7 @@ export const LandingPage: React.FC = () => {
             <a href="#academics" className="hover:text-[#4F46E5] transition-colors">Academics</a>
             <a href="#campus" className="hover:text-[#4F46E5] transition-colors">Campus</a>
             <a href="#workflows" className="hover:text-[#4F46E5] transition-colors">Workflows</a>
+            <a href="#contact" className="hidden text-[#626B80] transition-colors hover:text-[#4F46E5] lg:inline">Contact</a>
             <a href="#about" className="hover:text-[#4F46E5] transition-colors">About</a>
           </nav>
 
@@ -233,6 +235,7 @@ export const LandingPage: React.FC = () => {
               <a href="#academics" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Academics</a>
               <a href="#campus" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Campus</a>
               <a href="#workflows" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Workflows</a>
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Contact</a>
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
@@ -593,7 +596,10 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. FOOTER */}
+      {/* 9. CONTACT */}
+      <ContactSection />
+
+      {/* 10. FOOTER */}
       <footer id="about" className="border-t border-[#E5E7EB] bg-white py-12 px-6 text-xs text-[#626B80]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
           {/* Col 1: Brand & Identity */}
