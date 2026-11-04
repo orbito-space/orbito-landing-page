@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { useAppNavigate as useNavigate } from '../../lib/navigation';
 import {
   Sparkles,
@@ -29,18 +29,12 @@ import {
 } from 'lucide-react';
 import { UserRole } from '../../types';
 import { OrbitoHero3D } from '../../components/landing/OrbitoHero3D';
-import {
-  FloatingAttendanceCard,
-  FloatingTimetableCard,
-  FloatingRequestCard
-} from '../../components/landing/FloatingPreviewCard';
 import { ProductDashboardMockup } from '../../components/landing/ProductDashboardMockup';
 import { CampusExplorerSearch } from '../../components/landing/CampusExplorerSearch';
 import { WorkflowEngineAnimation } from '../../components/landing/WorkflowEngineAnimation';
 import { ContactSection } from '../../components/landing/ContactSection';
 import { FAQSection } from '../../components/landing/FAQSection';
 
-// Interactive 3D Tilt Card wrapper
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
@@ -48,37 +42,10 @@ interface TiltCardProps {
 }
 
 const TiltCard: React.FC<TiltCardProps> = ({ children, className = '', onClick }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState('');
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -5;
-    const rotateY = ((x - centerX) / centerX) * 5;
-
-    setTransform(`perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`);
-  };
-
-  const handleMouseLeave = () => {
-    setTransform('perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)');
-  };
-
   return (
     <div
-      ref={cardRef}
       onClick={onClick}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: transform || undefined,
-        transition: transform ? 'transform 0.1s ease-out' : 'transform 0.3s ease-out'
-      }}
-      className={`will-change-transform ${className}`}
+      className={`transition-shadow duration-200 ${className}`}
     >
       {children}
     </div>
@@ -97,9 +64,6 @@ export const LandingPage: React.FC = () => {
       loginRoute: '/login/student',
       description: 'Courses, attendance, timetable, grades, assignments, events, and campus services.',
       icon: GraduationCap,
-      color: '#4F46E5',
-      badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-      accentBorder: 'hover:border-indigo-400'
     },
     {
       role: 'FACULTY' as UserRole,
@@ -107,9 +71,6 @@ export const LandingPage: React.FC = () => {
       loginRoute: '/login/faculty',
       description: 'Teaching, attendance, course materials, assignments, grading, and mentoring.',
       icon: UserCheck,
-      color: '#7C3AED',
-      badgeBg: 'bg-purple-50 text-purple-700 border-purple-200/80',
-      accentBorder: 'hover:border-purple-400'
     },
     {
       role: 'COORDINATOR' as UserRole,
@@ -117,9 +78,6 @@ export const LandingPage: React.FC = () => {
       loginRoute: '/login/coordinator',
       description: 'Academic coordination, event operations, placements, timetables, and approvals.',
       icon: Compass,
-      color: '#DB2777',
-      badgeBg: 'bg-pink-50 text-pink-700 border-pink-200/80',
-      accentBorder: 'hover:border-pink-400'
     },
     {
       role: 'ADMIN' as UserRole,
@@ -127,9 +85,6 @@ export const LandingPage: React.FC = () => {
       loginRoute: '/login/admin',
       description: 'User management, policies, permissions, reporting, and university configuration.',
       icon: ShieldCheck,
-      color: '#0891B2',
-      badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200/80',
-      accentBorder: 'hover:border-cyan-400'
     }
   ];
 
@@ -146,7 +101,7 @@ export const LandingPage: React.FC = () => {
   ];
 
   const campusModules = [
-    { title: 'Events', desc: 'Flagship competitions, hackathons, live team formation, and QR admission badges', icon: Sparkles },
+    { title: 'Events', desc: 'Flagship competitions, hackathons, live team formation, and QR admission badges', icon: Calendar },
     { title: 'Clubs and Societies', desc: 'Technical chapters, cultural guilds, leadership roles, and club budgets', icon: Users },
     { title: 'Campus Directory', desc: 'Searchable building maps, Dean offices, HOD cabins, and direct contact extensions', icon: Building },
     { title: 'Faculty Directory', desc: 'Faculty profiles, office consultation hours, and mentee progress oversight', icon: UserCheck },
@@ -174,14 +129,17 @@ export const LandingPage: React.FC = () => {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-3 cursor-pointer group select-none"
           >
-            <img
-              src="/orbito-logo.png"
-              alt="ORBITO INTELLIGENCE"
-              className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-            <span className="max-w-[118px] border-l border-[#E5E7EB] pl-2 text-[10px] font-semibold leading-tight text-[#626B80]">
-              Organisations to Operations
-            </span>
+            <div className="w-8 h-8 rounded-xl bg-[#4F46E5] flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-heading font-extrabold text-lg tracking-tight text-[#15172B] block leading-none">
+                ORBITO
+              </span>
+              <span className="text-[9px] font-bold text-[#4F46E5] tracking-wider uppercase block mt-0.5">
+                Campus OS
+              </span>
+            </div>
           </div>
 
           {/* Center Links (Desktop): Platform, Academics, Campus, Workflows, About */}
@@ -254,23 +212,19 @@ export const LandingPage: React.FC = () => {
 
       {/* 2. HERO SECTION (TWO-COLUMN DESKTOP LAYOUT WITH 3D ORBITO SCENE) */}
       <section id="platform" className="relative max-w-7xl mx-auto px-6 pt-8 pb-16 lg:pt-14 lg:pb-24">
-        {/* Subtle background glow spots */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-linear-to-tr from-indigo-200/25 via-purple-200/20 to-cyan-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Column: Eyebrow, Headline, Value Prop & Buttons */}
           <div className="lg:col-span-6 space-y-6 text-left z-10">
             {/* Small eyebrow label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0EDFF] border border-indigo-200 text-xs font-bold text-[#4F46E5]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5] animate-ping" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]" />
               <span>UNIVERSITY EXPERIENCE PLATFORM</span>
             </div>
 
-            {/* Headline with subtle indigo-purple gradient on selected words */}
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#15172B] leading-[1.12]">
               One platform.{' '}
               <br />
-              <span className="bg-linear-to-r from-[#4F46E5] via-[#7C3AED] to-[#06B6D4] bg-clip-text text-transparent">
+              <span className="text-[#4F46E5]">
                 Every academic journey.
               </span>
             </h1>
@@ -306,27 +260,10 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Right Column: Interactive 3D ORBITO Ecosystem with 3 Floating Product Previews */}
+          {/* Right Column: Interactive ORBITO ecosystem */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
-            <div className="w-full relative">
-              {/* Three.js 3D Hero Scene */}
+            <div className="w-full max-w-2xl">
               <OrbitoHero3D />
-
-              {/* Miniature Product Preview Panels (Staggered floating depth) */}
-              {/* 1. Attendance Panel (Top Left) */}
-              <div className="hidden sm:block absolute top-2 -left-6 z-20 max-w-[215px] animate-float-slow">
-                <FloatingAttendanceCard />
-              </div>
-
-              {/* 2. Timetable Panel (Top Right) */}
-              <div className="hidden sm:block absolute top-6 -right-4 z-20 max-w-[235px] animate-float-medium">
-                <FloatingTimetableCard />
-              </div>
-
-              {/* 3. Requests Panel (Bottom Right) */}
-              <div className="hidden sm:block absolute -bottom-4 right-2 z-20 max-w-[245px] animate-float-fast">
-                <FloatingRequestCard />
-              </div>
             </div>
           </div>
         </div>
@@ -357,18 +294,13 @@ export const LandingPage: React.FC = () => {
                 onClick={() => navigate(roleItem.loginRoute)}
                 className="cursor-pointer"
               >
-                <div
-                  className={`h-full bg-white rounded-2xl p-5 border border-[#E5E7EB] ${roleItem.accentBorder} hover:shadow-md transition-all duration-200 group`}
-                >
+                <div className="h-full bg-white rounded-2xl p-5 border border-[#E5E7EB] hover:border-indigo-200 hover:shadow-sm group flex flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-2xs group-hover:scale-105 transition-transform"
-                        style={{ backgroundColor: roleItem.color }}
-                      >
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center text-[#4F46E5] bg-indigo-50 border border-indigo-100">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase border ${roleItem.badgeBg}`}>
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase border border-slate-200 bg-slate-50 text-slate-600">
                         {roleItem.title}
                       </span>
                     </div>
@@ -385,7 +317,7 @@ export const LandingPage: React.FC = () => {
                   <div className="pt-3.5 border-t border-slate-100">
                     <button
                       type="button"
-                      className="orbito-button orbito-button--quiet w-full text-xs group-hover:border-[#4F46E5] group-hover:bg-[#4F46E5] group-hover:text-white"
+                      className="w-full py-2.5 rounded-xl font-semibold text-xs bg-slate-50 hover:bg-indigo-50 text-[#15172B] group-hover:text-[#4F46E5] transition-colors flex items-center justify-center gap-1.5 border border-slate-200 cursor-pointer"
                     >
                       <span>Continue as {roleItem.title}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -460,7 +392,7 @@ export const LandingPage: React.FC = () => {
           {/* Group 2: CAMPUS LIFE */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <span className="text-xs font-extrabold text-[#7C3AED] uppercase tracking-wider">
+              <span className="text-xs font-extrabold text-[#4F46E5] uppercase tracking-wider">
                 CAMPUS LIFE
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({campusModules.length} Modules)</span>
@@ -471,9 +403,9 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="h-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-purple-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
+                    className="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-indigo-200 hover:shadow-xs transition-all space-y-2 group cursor-default"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#7C3AED] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-50 text-[#4F46E5] flex items-center justify-center border border-indigo-100">
                       <Icon className="w-4 h-4" />
                     </div>
                     <h4 className="text-xs font-extrabold text-[#15172B]">{item.title}</h4>
@@ -487,7 +419,7 @@ export const LandingPage: React.FC = () => {
           {/* Group 3: OPERATIONS */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <span className="text-xs font-extrabold text-[#06B6D4] uppercase tracking-wider">
+              <span className="text-xs font-extrabold text-[#4F46E5] uppercase tracking-wider">
                 OPERATIONS
               </span>
               <span className="text-[10px] font-mono text-slate-400 font-bold">({operationsModules.length} Modules)</span>
@@ -498,9 +430,9 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="h-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-cyan-300 hover:shadow-xs transition-all space-y-2 group cursor-default"
+                    className="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-indigo-200 hover:shadow-xs transition-all space-y-2 group cursor-default"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-cyan-50 text-[#06B6D4] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-50 text-[#4F46E5] flex items-center justify-center border border-indigo-100">
                       <Icon className="w-4 h-4" />
                     </div>
                     <h4 className="text-xs font-extrabold text-[#15172B]">{item.title}</h4>
@@ -552,18 +484,11 @@ export const LandingPage: React.FC = () => {
 
       {/* 9. FINAL CALL TO ACTION */}
       <section className="max-w-7xl mx-auto px-6 py-14 border-t border-[#E5E7EB]">
-        <div className="rounded-3xl bg-linear-to-br from-white via-[#F0EDFF]/50 to-blue-50/60 p-8 sm:p-12 border border-[#E5E7EB] text-center space-y-6 shadow-xs relative overflow-hidden">
-          {/* Restrained subtle gradient accents */}
-          <div className="w-72 h-72 rounded-full bg-indigo-300/20 blur-3xl absolute -top-10 -right-10 pointer-events-none" />
-          <div className="w-72 h-72 rounded-full bg-purple-300/20 blur-3xl absolute -bottom-10 -left-10 pointer-events-none" />
-
-          <div className="max-w-2xl mx-auto space-y-3 relative z-10">
-            {/* Small 3D orbital visual accent badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-indigo-200 text-xs font-bold text-[#4F46E5] shadow-2xs">
-              <div className="w-3.5 h-3.5 rounded-full border border-[#4F46E5] border-dashed animate-spin-slow flex items-center justify-center">
-                <span className="w-1 h-1 rounded-full bg-[#4F46E5]"></span>
-              </div>
-              <span>ORBITO INTELLIGENCE</span>
+        <div className="rounded-2xl bg-slate-50 p-8 sm:p-12 border border-[#E5E7EB] text-center space-y-6">
+          <div className="max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+              <Layers className="w-3.5 h-3.5 text-[#4F46E5]" aria-hidden="true" />
+              <span>ORBITO ENTERPRISE PLATFORM</span>
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#15172B] tracking-tight">
