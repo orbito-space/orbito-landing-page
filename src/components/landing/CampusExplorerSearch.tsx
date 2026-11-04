@@ -1,6 +1,24 @@
 import React, { useState, useMemo } from 'react';
 import { useAppNavigate as useNavigate } from '../../lib/navigation';
-import { Search, MapPin, Clock, ArrowRight, X, Phone, Mail } from 'lucide-react';
+import {
+  Search,
+  MapPin,
+  Clock,
+  ArrowRight,
+  X,
+  Phone,
+  Mail,
+  Bot,
+  BriefcaseBusiness,
+  CreditCard,
+  FilePenLine,
+  GraduationCap,
+  Handshake,
+  Hospital,
+  Landmark,
+  Laptop,
+  LibraryBig
+} from 'lucide-react';
 import { CAMPUS_DIRECTORY } from '../../data/campusDirectory';
 import { CampusDirectoryEntry } from '../../types';
 
@@ -50,30 +68,26 @@ export const CampusExplorerSearch: React.FC = () => {
     }).slice(0, 6);
   }, [searchQuery, directory]);
 
-  const getEmoji = (name: string, category?: string) => {
+  const getFacilityIcon = (name: string, category?: string) => {
     const n = name.toLowerCase();
-    if (n.includes('ai lab') || n.includes('artificial intelligence')) return '🤖';
-    if (n.includes('computer science') || n.includes('cse')) return '💻';
-    if (n.includes('library')) return '📚';
-    if (n.includes('examination') || n.includes('coe')) return '📝';
-    if (n.includes('placement')) return '💼';
-    if (n.includes('student welfare') || n.includes('dsw')) return '🤝';
-    if (n.includes('accounts') || n.includes('finance')) return '💳';
-    if (n.includes('medical')) return '🏥';
-    return category === 'Academic' ? '🎓' : '🏛️';
+    if (n.includes('ai lab') || n.includes('artificial intelligence')) return Bot;
+    if (n.includes('computer science') || n.includes('cse')) return Laptop;
+    if (n.includes('library')) return LibraryBig;
+    if (n.includes('examination') || n.includes('coe')) return FilePenLine;
+    if (n.includes('placement')) return BriefcaseBusiness;
+    if (n.includes('student welfare') || n.includes('dsw')) return Handshake;
+    if (n.includes('accounts') || n.includes('finance')) return CreditCard;
+    if (n.includes('medical')) return Hospital;
+    return category === 'Academic' ? GraduationCap : Landmark;
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5E7EB] shadow-[0_10px_35px_rgba(21,23,43,0.05)] space-y-6">
+    <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] shadow-sm space-y-6">
       {/* Search Header with Animated Campus Orbit Visual */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0EDFF] text-[#4F46E5] text-xs font-bold border border-indigo-200">
-            {/* Animated location pin orbit visual */}
-            <div className="relative w-4 h-4 flex items-center justify-center">
-              <span className="w-4 h-4 rounded-full border border-[#4F46E5]/40 animate-spin-slow absolute"></span>
-              <MapPin className="w-3 h-3 text-[#4F46E5] relative z-10" />
-            </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 text-slate-700 text-xs font-bold border border-slate-200">
+            <MapPin className="w-3.5 h-3.5 text-[#4F46E5]" aria-hidden="true" />
             <span>Interactive Campus Finder</span>
           </div>
 
@@ -86,6 +100,7 @@ export const CampusExplorerSearch: React.FC = () => {
         </div>
 
         <button
+          type="button"
           onClick={() => navigate('/student/directory')}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-xs shadow-indigo-500/20 transition-all shrink-0 self-start md:self-auto"
         >
@@ -108,6 +123,8 @@ export const CampusExplorerSearch: React.FC = () => {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
+              type="button"
+              aria-label="Clear search"
               className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
             >
               <X className="w-4 h-4" />
@@ -123,8 +140,10 @@ export const CampusExplorerSearch: React.FC = () => {
           {popularPills.map((pill, idx) => (
             <button
               key={idx}
+              type="button"
+              aria-pressed={searchQuery.toLowerCase() === pill.toLowerCase()}
               onClick={() => setSearchQuery(pill)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] ${
                 searchQuery.toLowerCase() === pill.toLowerCase()
                   ? 'bg-[#4F46E5] text-white border-[#4F46E5] shadow-2xs'
                   : 'bg-slate-50 hover:bg-slate-100 text-[#626B80] border-[#E5E7EB]'
@@ -138,22 +157,34 @@ export const CampusExplorerSearch: React.FC = () => {
 
       {/* Matching Results Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
-        {searchResults.map(item => (
+        {searchResults.map(item => {
+          const Icon = getFacilityIcon(item.name, item.category);
+          return (
           <div
             key={item.id}
+            role="link"
+            tabIndex={0}
+            aria-label={`Open directory details for ${item.name}`}
             onClick={() => navigate('/student/directory')}
-            className="p-4 rounded-2xl bg-white border border-[#E5E7EB] hover:border-indigo-300 hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+            onKeyDown={event => {
+              if (event.key === 'Enter') {
+                navigate('/student/directory');
+              }
+            }}
+            className="w-full p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-indigo-200 hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between space-y-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-lg">{getEmoji(item.name, item.category)}</span>
+                  <span className="w-9 h-9 rounded-lg bg-slate-50 text-[#4F46E5] border border-slate-200 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
                   <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/70">
                     {item.type}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/70 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                   Open
                 </span>
               </div>
@@ -168,13 +199,13 @@ export const CampusExplorerSearch: React.FC = () => {
 
             {/* Location & Contact Details */}
             <div className="space-y-1.5 pt-2.5 border-t border-slate-100 text-xs text-[#626B80]">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <span className="font-mono font-bold text-[#15172B] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                  <MapPin className="w-3.5 h-3.5 text-[#4F46E5]" />
                   {item.block} · {item.floor || 'Floor'} · {item.roomNo}
                 </span>
                 <span className="font-mono text-[#626B80] flex items-center gap-1 text-[11px]">
-                  <Clock className="w-3 h-3 text-amber-500" />
+                  <Clock className="w-3 h-3 text-slate-500" />
                   {item.workingHours}
                 </span>
               </div>
@@ -195,13 +226,15 @@ export const CampusExplorerSearch: React.FC = () => {
               )}
             </div>
           </div>
-        ))}
+        );
+        })}
       </div>
 
       {/* Disclaimed Demo Notice */}
       <div className="p-3 bg-slate-50 rounded-xl text-[11px] text-[#626B80] flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-slate-200/60">
         <span>Sample Campus Data: Provided as functional demonstration data for the university operating platform.</span>
         <button
+          type="button"
           onClick={() => navigate('/student/directory')}
           className="font-bold text-[#4F46E5] hover:underline flex items-center gap-1 shrink-0"
         >

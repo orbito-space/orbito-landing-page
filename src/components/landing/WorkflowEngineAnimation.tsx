@@ -11,11 +11,11 @@ export const WorkflowEngineAnimation: React.FC = () => {
   const [selectedExample, setSelectedExample] = useState(0);
 
   const STAGES = [
-    { title: 'Submitted', desc: 'Digital request registered with student ID verification', icon: FileText, color: 'bg-blue-600', text: 'text-blue-600' },
-    { title: 'Under Review', desc: 'Assigned to course instructor or departmental coordinator', icon: Clock, color: 'bg-amber-600', text: 'text-amber-600' },
-    { title: 'Verification', desc: 'Biometric records, logbook & audit ledger cross-validation', icon: ShieldCheck, color: 'bg-purple-600', text: 'text-purple-600' },
-    { title: 'Approved', desc: 'Formal authorization by Head of Dept or Academic Dean', icon: CheckCircle2, color: 'bg-indigo-600', text: 'text-indigo-600' },
-    { title: 'Completed', desc: 'Signed digital certificate or official ledger update released', icon: FileCheck2, color: 'bg-emerald-600', text: 'text-emerald-600' }
+    { title: 'Submitted', desc: 'Digital request registered with student ID verification', icon: FileText },
+    { title: 'Under Review', desc: 'Assigned to course instructor or departmental coordinator', icon: Clock },
+    { title: 'Verification', desc: 'Biometric records, logbook & audit ledger cross-validation', icon: ShieldCheck },
+    { title: 'Approved', desc: 'Formal authorization by Head of Dept or Academic Dean', icon: CheckCircle2 },
+    { title: 'Completed', desc: 'Signed digital certificate or official ledger update released', icon: FileCheck2 }
   ];
 
   const EXAMPLES = [
@@ -78,39 +78,32 @@ export const WorkflowEngineAnimation: React.FC = () => {
   const activeReq = EXAMPLES[selectedExample];
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5E7EB] shadow-[0_10px_35px_rgba(21,23,43,0.05)] space-y-8">
+    <div className="bg-white rounded-2xl p-5 sm:p-7 border border-[#E5E7EB] shadow-sm space-y-8">
       {/* 5-Stage Stepper Header */}
-      <div className="relative pt-4 pb-2">
-        {/* Progress Background Line */}
-        <div className="hidden md:block absolute top-9 left-12 right-12 h-0.5 bg-slate-200 z-0">
-          <div
-            className="h-full bg-linear-to-r from-blue-600 via-indigo-600 to-emerald-600 transition-all duration-500 ease-out"
-            style={{ width: `${(activeReq.currentStage / (STAGES.length - 1)) * 100}%` }}
-          />
-        </div>
-
-        {/* 5 Stages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative z-10">
+      <div className="pt-1 pb-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
           {STAGES.map((stg, idx) => {
             const Icon = stg.icon;
-            const isPassed = idx <= activeReq.currentStage;
+            const isPassed = idx < activeReq.currentStage;
             const isCurrent = idx === activeReq.currentStage;
 
             return (
-              <div key={idx} className="flex md:flex-col items-center md:text-center gap-3 md:gap-2">
+              <div key={idx} aria-current={isCurrent ? 'step' : undefined} className="flex md:flex-col items-center md:text-center gap-3 md:gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
                 <div
-                  className={`w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-all shadow-xs shrink-0 ${
-                    isPassed
-                      ? `${stg.color} ring-4 ring-slate-50`
-                      : 'bg-slate-200 text-slate-400'
-                  } ${isCurrent ? 'scale-110 shadow-md ring-indigo-200 ring-4' : ''}`}
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border ${
+                    isCurrent
+                      ? 'bg-[#4F46E5] text-white border-[#4F46E5]'
+                      : isPassed
+                      ? 'bg-indigo-50 text-[#4F46E5] border-indigo-100'
+                      : 'bg-white text-slate-400 border-slate-200'
+                  }`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <span
-                    className={`text-xs font-extrabold block ${
-                      isPassed ? 'text-[#15172B]' : 'text-slate-400'
+                    className={`text-xs font-bold block ${
+                      isCurrent ? 'text-[#4F46E5]' : isPassed ? 'text-[#15172B]' : 'text-slate-500'
                     }`}
                   >
                     {stg.title}
@@ -131,7 +124,7 @@ export const WorkflowEngineAnimation: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-[#626B80]">
             Select Request Type to Inspect Workflow:
           </span>
-          <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200/60 self-start sm:self-auto">
+          <span className="text-xs font-semibold text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-auto">
             SLA: {activeReq.sla}
           </span>
         </div>
@@ -143,8 +136,10 @@ export const WorkflowEngineAnimation: React.FC = () => {
             return (
               <button
                 key={idx}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedExample(idx)}
-                className={`p-2.5 rounded-xl text-left transition-all border text-xs flex flex-col justify-between space-y-1 ${
+                className={`p-2.5 rounded-xl text-left transition-all border text-xs flex flex-col justify-between space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] ${
                   isSelected
                     ? 'bg-indigo-50/70 border-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
                     : 'bg-slate-50 hover:bg-slate-100 border-[#E5E7EB] text-[#626B80]'
@@ -178,8 +173,8 @@ export const WorkflowEngineAnimation: React.FC = () => {
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <span className="text-xs font-semibold text-[#626B80]">Current Stage:</span>
-            <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center gap-1.5 border border-emerald-200/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span className="px-3 py-1 rounded-md bg-indigo-50 text-indigo-800 font-semibold text-xs flex items-center gap-1.5 border border-indigo-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
               {STAGES[activeReq.currentStage].title}
             </span>
           </div>
