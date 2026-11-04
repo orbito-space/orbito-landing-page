@@ -10,7 +10,7 @@ import { CtaSection } from '../components/landing/CtaSection';
 import ContactSection from '../components/landing/ContactSection';
 
 export const LandingPage: React.FC = () => (
-  <div className="min-h-screen bg-[#F7F8FC] text-[#15172B] font-sans overflow-x-hidden selection:bg-indigo-500/20 selection:text-indigo-900">
+  <div className="min-h-screen bg-white text-[#15172B] font-sans overflow-x-hidden selection:bg-indigo-500/20 selection:text-indigo-900">
     <HeroSection />
     <RoleSection />
     <ShowcaseSection />
