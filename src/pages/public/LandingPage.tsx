@@ -98,7 +98,6 @@ export const LandingPage: React.FC = () => {
       color: '#4F46E5',
       badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
       accentBorder: 'hover:border-indigo-400',
-      btnBg: 'group-hover:bg-[#4F46E5]'
     },
     {
       role: 'FACULTY' as UserRole,
@@ -109,7 +108,6 @@ export const LandingPage: React.FC = () => {
       color: '#7C3AED',
       badgeBg: 'bg-purple-50 text-purple-700 border-purple-200/80',
       accentBorder: 'hover:border-purple-400',
-      btnBg: 'group-hover:bg-[#7C3AED]'
     },
     {
       role: 'COORDINATOR' as UserRole,
@@ -120,7 +118,6 @@ export const LandingPage: React.FC = () => {
       color: '#DB2777',
       badgeBg: 'bg-pink-50 text-pink-700 border-pink-200/80',
       accentBorder: 'hover:border-pink-400',
-      btnBg: 'group-hover:bg-pink-600'
     },
     {
       role: 'ADMIN' as UserRole,
@@ -131,7 +128,6 @@ export const LandingPage: React.FC = () => {
       color: '#0891B2',
       badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200/80',
       accentBorder: 'hover:border-cyan-400',
-      btnBg: 'group-hover:bg-[#06B6D4]'
     }
   ];
 
@@ -202,13 +198,13 @@ export const LandingPage: React.FC = () => {
           <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={() => navigate('/login')}
-              className="px-4 py-2 rounded-xl text-[13px] font-bold text-[#15172B] hover:text-[#4F46E5] bg-slate-100 hover:bg-slate-200/80 border border-[#E5E7EB] transition-colors cursor-pointer"
+              className="orbito-button orbito-button--secondary px-4 text-[13px]"
             >
               Sign In
             </button>
             <button
               onClick={() => navigate('/login/student')}
-              className="px-4 py-2 rounded-xl text-[13px] font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-xs shadow-indigo-500/25 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="orbito-button orbito-button--primary px-4 text-[13px]"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -218,8 +214,9 @@ export const LandingPage: React.FC = () => {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 cursor-pointer"
+            className="orbito-button orbito-button--secondary orbito-button--icon md:hidden"
             aria-label="Toggle mobile navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -238,13 +235,13 @@ export const LandingPage: React.FC = () => {
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
               <button
                 onClick={() => { setMobileMenuOpen(false); navigate('/login'); }}
-                className="flex-1 py-2.5 rounded-xl text-xs font-bold text-[#15172B] bg-slate-100 border border-[#E5E7EB]"
+                className="orbito-button orbito-button--secondary min-h-11 flex-1 text-xs"
               >
                 Sign In
               </button>
               <button
                 onClick={() => { setMobileMenuOpen(false); navigate('/login/student'); }}
-                className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-[#4F46E5]"
+                className="orbito-button orbito-button--primary min-h-11 flex-1 text-xs"
               >
                 Get Started
               </button>
@@ -285,7 +282,7 @@ export const LandingPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
                 href="#showcase"
-                className="px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-md shadow-indigo-500/25 hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                className="orbito-button orbito-button--primary px-6"
               >
                 <span>Explore ORBITO</span>
                 <ArrowRight className="w-4 h-4" />
@@ -293,7 +290,7 @@ export const LandingPage: React.FC = () => {
 
               <button
                 onClick={() => navigate('/login')}
-                className="px-6 py-3 rounded-xl text-sm font-bold text-[#15172B] hover:text-[#4F46E5] bg-white hover:bg-slate-50 border border-[#E5E7EB] shadow-2xs transition-all flex items-center gap-2 cursor-pointer"
+                className="orbito-button orbito-button--secondary px-6"
               >
                 <Lock className="w-4 h-4 text-[#626B80]" />
                 <span>Sign In</span>
@@ -386,7 +383,7 @@ export const LandingPage: React.FC = () => {
                   <div className="pt-3.5 border-t border-slate-100">
                     <button
                       type="button"
-                      className={`w-full py-2.5 rounded-xl font-bold text-xs bg-slate-100 ${roleItem.btnBg} text-[#15172B] group-hover:text-white transition-all flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer`}
+                      className="orbito-button orbito-button--quiet w-full text-xs group-hover:border-[#4F46E5] group-hover:bg-[#4F46E5] group-hover:text-white"
                     >
                       <span>Continue as {roleItem.title}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -575,7 +572,7 @@ export const LandingPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => navigate('/login/student')}
-                className="px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-md shadow-indigo-500/25 transition-all flex items-center gap-2 cursor-pointer"
+                className="orbito-button orbito-button--primary px-6 text-xs sm:text-sm"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-4 h-4" />
@@ -583,7 +580,7 @@ export const LandingPage: React.FC = () => {
 
               <button
                 onClick={() => navigate('/login')}
-                className="px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-[#15172B] hover:text-[#4F46E5] bg-white hover:bg-slate-50 border border-[#E5E7EB] transition-colors flex items-center gap-2 cursor-pointer"
+                className="orbito-button orbito-button--secondary px-6 text-xs sm:text-sm"
               >
                 <Lock className="w-4 h-4 text-slate-400" />
                 <span>Sign In</span>
@@ -638,10 +635,10 @@ export const LandingPage: React.FC = () => {
           <div className="space-y-2.5">
             <h4 className="font-extrabold text-[#15172B] uppercase tracking-wider text-[11px]">Campus Portals</h4>
             <ul className="space-y-1.5">
-              <li><button onClick={() => navigate('/login/student')} className="hover:text-[#4F46E5] text-left cursor-pointer transition-colors">Student Portal</button></li>
-              <li><button onClick={() => navigate('/login/faculty')} className="hover:text-[#4F46E5] text-left cursor-pointer transition-colors">Faculty Suite</button></li>
-              <li><button onClick={() => navigate('/login/coordinator')} className="hover:text-[#4F46E5] text-left cursor-pointer transition-colors">Coordinator Desk</button></li>
-              <li><button onClick={() => navigate('/login/admin')} className="hover:text-[#4F46E5] text-left cursor-pointer transition-colors">Admin Engine</button></li>
+              <li><button onClick={() => navigate('/login/student')} className="orbito-button orbito-button--text">Student Portal</button></li>
+              <li><button onClick={() => navigate('/login/faculty')} className="orbito-button orbito-button--text">Faculty Suite</button></li>
+              <li><button onClick={() => navigate('/login/coordinator')} className="orbito-button orbito-button--text">Coordinator Desk</button></li>
+              <li><button onClick={() => navigate('/login/admin')} className="orbito-button orbito-button--text">Admin Engine</button></li>
             </ul>
           </div>
         </div>
@@ -650,7 +647,7 @@ export const LandingPage: React.FC = () => {
           <p>© 2026 ORBITO Platform • Sharda University Enterprise ERP Reference.</p>
           <div className="flex items-center gap-4">
             <span className="text-slate-400">Knowledge Park III, Greater Noida</span>
-            <button onClick={() => navigate('/login')} className="font-bold text-[#4F46E5] hover:underline cursor-pointer">
+            <button onClick={() => navigate('/login')} className="orbito-button orbito-button--text">
               Single Sign-On
             </button>
           </div>
