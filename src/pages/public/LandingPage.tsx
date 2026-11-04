@@ -188,7 +188,7 @@ export const LandingPage: React.FC = () => {
             <a href="#academics" className="hover:text-[#4F46E5] transition-colors">Academics</a>
             <a href="#campus" className="hover:text-[#4F46E5] transition-colors">Campus</a>
             <a href="#workflows" className="hover:text-[#4F46E5] transition-colors">Workflows</a>
-            <a href="#about" className="hover:text-[#4F46E5] transition-colors">About</a>
+            <a href="/about" className="hover:text-[#4F46E5] transition-colors">About</a>
           </nav>
 
           {/* Right Action Buttons: Sign In, Get Started */}
@@ -226,7 +226,7 @@ export const LandingPage: React.FC = () => {
               <a href="#academics" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Academics</a>
               <a href="#campus" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Campus</a>
               <a href="#workflows" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Workflows</a>
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
+              <a href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
               <button
