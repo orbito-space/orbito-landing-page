@@ -94,9 +94,6 @@ export const RoleSection: React.FC = () => {
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center text-[#4F46E5] bg-indigo-50 border border-indigo-100">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase border border-slate-200 bg-slate-50 text-slate-600">
-                        {roleItem.title}
-                      </span>
                     </div>
 
                     <h3 className="font-heading text-lg font-extrabold text-[#15172B] group-hover:text-[#4F46E5] transition-colors">
@@ -106,16 +103,6 @@ export const RoleSection: React.FC = () => {
                     <p className="text-xs text-[#626B80] leading-relaxed mt-2">
                       {roleItem.description}
                     </p>
-                  </div>
-
-                  <div className="pt-3.5 border-t border-slate-100">
-                    <button
-                      type="button"
-                      className="w-full py-2.5 rounded-xl font-semibold text-xs bg-slate-50 hover:bg-indigo-50 text-[#15172B] group-hover:text-[#4F46E5] transition-colors flex items-center justify-center gap-1.5 border border-slate-200 cursor-pointer"
-                    >
-                      <span>Continue as {roleItem.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 </div>
               </TiltCard>

@@ -6,7 +6,6 @@ import { EcosystemSection } from '../components/landing/EcosystemSection';
 import { CampusSection } from '../components/landing/CampusSection';
 import { WorkflowSection } from '../components/landing/WorkflowSection';
 import { FAQSection } from '../components/landing/FAQSection';
-import { CtaSection } from '../components/landing/CtaSection';
 import ContactSection from '../components/landing/ContactSection';
 
 export const LandingPage: React.FC = () => (
@@ -18,7 +17,6 @@ export const LandingPage: React.FC = () => (
     <CampusSection />
     <WorkflowSection />
     <FAQSection />
-    <CtaSection />
     <ContactSection />
   </div>
 );

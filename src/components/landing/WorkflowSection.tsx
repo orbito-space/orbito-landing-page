@@ -51,7 +51,7 @@ export const WorkflowSection: React.FC = () => (
           From request to resolution.
         </h2>
         <p className="text-xs sm:text-sm text-[#626B80]">
-          Transparent 5-stage paperless approval pipeline for attendance issues, mark appeals, documents, and grievances.
+          Transparent custom stage paperless approval pipeline for SOPs
         </p>
       </div>
 

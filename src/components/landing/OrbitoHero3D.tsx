@@ -324,27 +324,6 @@ export const OrbitoHero3D: React.FC = () => {
           </div>
         )}
       </div>
-
-      <div role="group" aria-label="Explore ORBITO platform sections" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {MODULE_NODES.map(node => (
-          <button
-            key={node.id}
-            type="button"
-            aria-label={`Open ${node.name} section`}
-            onClick={() => handleNodeClick(node)}
-            className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 flex items-center gap-2 text-left hover:border-indigo-200 hover:bg-slate-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
-          >
-            <span className="w-8 h-8 rounded-md bg-indigo-50 text-[#4F46E5] border border-indigo-100 flex items-center justify-center shrink-0">
-              {getNodeIcon(node.iconName)}
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-[11px] font-semibold text-[#15172B]">{node.name}</span>
-              <span className="block truncate text-[9px] text-[#626B80]">{node.subtitle}</span>
-            </span>
-            <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
-          </button>
-        ))}
-      </div>
     </div>
   );
 };
