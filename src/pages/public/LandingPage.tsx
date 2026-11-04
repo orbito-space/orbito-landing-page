@@ -37,6 +37,7 @@ import {
 import { ProductDashboardMockup } from '../../components/landing/ProductDashboardMockup';
 import { CampusExplorerSearch } from '../../components/landing/CampusExplorerSearch';
 import { WorkflowEngineAnimation } from '../../components/landing/WorkflowEngineAnimation';
+import { FAQSection } from '../../components/landing/FAQSection';
 
 // Interactive 3D Tilt Card wrapper
 interface TiltCardProps {
@@ -188,7 +189,8 @@ export const LandingPage: React.FC = () => {
             <a href="#academics" className="hover:text-[#4F46E5] transition-colors">Academics</a>
             <a href="#campus" className="hover:text-[#4F46E5] transition-colors">Campus</a>
             <a href="#workflows" className="hover:text-[#4F46E5] transition-colors">Workflows</a>
-            <a href="/about" className="hover:text-[#4F46E5] transition-colors">About</a>
+            <a href="#faq" className="hover:text-[#4F46E5] transition-colors">FAQ</a>
+            <a href="#about" className="hover:text-[#4F46E5] transition-colors">About</a>
           </nav>
 
           {/* Right Action Buttons: Sign In, Get Started */}
@@ -226,7 +228,7 @@ export const LandingPage: React.FC = () => {
               <a href="#academics" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Academics</a>
               <a href="#campus" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Campus</a>
               <a href="#workflows" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">Workflows</a>
-              <a href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
+              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1 hover:text-[#4F46E5]">About</a>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
               <button
@@ -532,7 +534,10 @@ export const LandingPage: React.FC = () => {
         <WorkflowEngineAnimation />
       </section>
 
-      {/* 8. FINAL CALL TO ACTION */}
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      <FAQSection />
+
+      {/* 9. FINAL CALL TO ACTION */}
       <section className="max-w-7xl mx-auto px-6 py-14 border-t border-[#E5E7EB]">
         <div className="rounded-3xl bg-linear-to-br from-white via-[#F0EDFF]/50 to-blue-50/60 p-8 sm:p-12 border border-[#E5E7EB] text-center space-y-6 shadow-xs relative overflow-hidden">
           {/* Restrained subtle gradient accents */}
@@ -577,7 +582,7 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. FOOTER */}
+      {/* 10. FOOTER */}
       <footer id="about" className="border-t border-[#E5E7EB] bg-white py-12 px-6 text-xs text-[#626B80]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
           {/* Col 1: Brand & Identity */}
