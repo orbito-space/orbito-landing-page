@@ -17,7 +17,7 @@ import {
   Workflow,
   X
 } from 'lucide-react';
-import { useAppNavigate as useNavigate } from '../../lib/navigation';
+import { useAppNavigate as useNavigate } from '../lib/navigation';
 
 const principles = [
   {
@@ -211,60 +211,6 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F7F8FC] font-sans text-[#15172B] selection:bg-indigo-500/20 selection:text-indigo-900">
-      <header className="sticky top-0 z-50 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6">
-          <a href="/" className="group flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600" aria-label="ORBITO Intelligence home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-[#4F46E5] to-[#312E81] text-white shadow-sm transition-transform group-hover:scale-105">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block font-heading text-base font-extrabold leading-tight tracking-tight">ORBITO</span>
-              <span className="block text-[9px] font-bold uppercase tracking-[.16em] text-[#4F46E5]">Intelligence</span>
-            </span>
-          </a>
-
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-[13px] font-semibold text-[#626B80] md:flex">
-            <a href="/#platform" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">Platform</a>
-            <a href="/#academics" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">Ecosystem</a>
-            <a href="/#workflows" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">Workflows</a>
-            <a href="/about" aria-current="page" className="text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">About</a>
-          </nav>
-
-          <div className="hidden items-center gap-3 sm:flex">
-            <button type="button" onClick={() => navigate('/login')} className="rounded-lg px-3.5 py-2 text-[13px] font-bold text-[#15172B] transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-              Sign in
-            </button>
-            <a href="/#platform" className="inline-flex items-center gap-2 rounded-lg bg-[#4F46E5] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-              Explore platform <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="about-mobile-navigation"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <nav id="about-mobile-navigation" aria-label="Mobile navigation" className="border-t border-[#E5E7EB] bg-white px-5 py-4 shadow-lg md:hidden">
-            <div className="flex flex-col gap-1 text-sm font-semibold text-[#626B80]">
-              <a href="/#platform" onClick={closeMobileMenu} className="rounded-md px-2 py-2 hover:bg-slate-50 hover:text-[#4F46E5]">Platform</a>
-              <a href="/#academics" onClick={closeMobileMenu} className="rounded-md px-2 py-2 hover:bg-slate-50 hover:text-[#4F46E5]">Ecosystem</a>
-              <a href="/#workflows" onClick={closeMobileMenu} className="rounded-md px-2 py-2 hover:bg-slate-50 hover:text-[#4F46E5]">Workflows</a>
-              <a href="/about" aria-current="page" onClick={closeMobileMenu} className="rounded-md px-2 py-2 text-[#4F46E5]">About</a>
-              <button type="button" onClick={() => { closeMobileMenu(); navigate('/login'); }} className="mt-2 rounded-lg border border-[#E5E7EB] px-3 py-2.5 text-left font-bold text-[#15172B]">Sign in</button>
-              <a href="/#platform" onClick={closeMobileMenu} className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-4 py-2.5 font-bold text-white">Explore platform <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-            </div>
-          </nav>
-        )}
-      </header>
-
       <main>
         <section className="relative isolate overflow-hidden border-b border-[#E5E7EB]">
           <div className="absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-indigo-200/30 blur-3xl" aria-hidden="true" />
@@ -469,7 +415,7 @@ export const AboutPage: React.FC = () => {
             </div>
             <div>
               <blockquote className="max-w-4xl font-heading text-2xl font-semibold leading-snug tracking-tight text-[#15172B] sm:text-3xl lg:text-[2.5rem]">
-                “We see software as more than a collection of features. We see it as the foundation for connected operations, actionable intelligence, and better decisions.”
+                "We see software as more than a collection of features. We see it as the foundation for connected operations, actionable intelligence, and better decisions."
               </blockquote>
               <p className="mt-7 max-w-2xl text-[15px] leading-7 text-[#626B80]">
                 This is the beginning of a journey to rethink how organisations function and build software that helps them move forward with greater clarity, efficiency, and confidence.
@@ -496,23 +442,6 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-[#E5E7EB] bg-white px-5 py-8 text-xs text-[#626B80] sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <a href="/" className="flex w-fit items-center gap-2.5 rounded-sm font-heading text-sm font-extrabold text-[#15172B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#4F46E5] text-white">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            ORBITO Intelligence
-          </a>
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-            <a href="/#platform" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-indigo-600">Platform</a>
-            <a href="/#workflows" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-indigo-600">Workflows</a>
-            <a href="/about" aria-current="page" className="text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-indigo-600">About</a>
-          </nav>
-          <p>Organisations to Operations.</p>
-        </div>
-      </footer>
     </div>
   );
 };
