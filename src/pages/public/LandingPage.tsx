@@ -97,8 +97,7 @@ export const LandingPage: React.FC = () => {
       icon: GraduationCap,
       color: '#4F46E5',
       badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-      accentBorder: 'hover:border-indigo-400',
-      btnBg: 'group-hover:bg-[#4F46E5]'
+      accentBorder: 'hover:border-indigo-400'
     },
     {
       role: 'FACULTY' as UserRole,
@@ -108,8 +107,7 @@ export const LandingPage: React.FC = () => {
       icon: UserCheck,
       color: '#7C3AED',
       badgeBg: 'bg-purple-50 text-purple-700 border-purple-200/80',
-      accentBorder: 'hover:border-purple-400',
-      btnBg: 'group-hover:bg-[#7C3AED]'
+      accentBorder: 'hover:border-purple-400'
     },
     {
       role: 'COORDINATOR' as UserRole,
@@ -119,8 +117,7 @@ export const LandingPage: React.FC = () => {
       icon: Compass,
       color: '#DB2777',
       badgeBg: 'bg-pink-50 text-pink-700 border-pink-200/80',
-      accentBorder: 'hover:border-pink-400',
-      btnBg: 'group-hover:bg-pink-600'
+      accentBorder: 'hover:border-pink-400'
     },
     {
       role: 'ADMIN' as UserRole,
@@ -130,8 +127,7 @@ export const LandingPage: React.FC = () => {
       icon: ShieldCheck,
       color: '#0891B2',
       badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200/80',
-      accentBorder: 'hover:border-cyan-400',
-      btnBg: 'group-hover:bg-[#06B6D4]'
+      accentBorder: 'hover:border-cyan-400'
     }
   ];
 
@@ -359,7 +355,7 @@ export const LandingPage: React.FC = () => {
                 className="cursor-pointer"
               >
                 <div
-                  className={`h-full bg-white rounded-2xl p-5 border border-[#E5E7EB] ${roleItem.accentBorder} hover:shadow-md transition-all duration-200 group flex flex-col justify-between space-y-4`}
+                  className={`h-full bg-white rounded-2xl p-5 border border-[#E5E7EB] ${roleItem.accentBorder} hover:shadow-md transition-all duration-200 group`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
@@ -383,15 +379,6 @@ export const LandingPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-3.5 border-t border-slate-100">
-                    <button
-                      type="button"
-                      className={`w-full py-2.5 rounded-xl font-bold text-xs bg-slate-100 ${roleItem.btnBg} text-[#15172B] group-hover:text-white transition-all flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer`}
-                    >
-                      <span>Continue as {roleItem.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
                 </div>
               </TiltCard>
             );
