@@ -1,0 +1,61 @@
+import React from 'react';
+import { WorkflowEngineAnimation } from './WorkflowEngineAnimation';
+
+export const WorkflowSection: React.FC = () => (
+  <section id="workflows" className="relative w-full bg-white py-16 sm:py-20 md:py-24 text-black border-t border-[#E5E7EB] overflow-hidden">
+    {/* Full-width animated grid background */}
+    <style>{`
+      @keyframes grid-draw-workflow { 0% { stroke-dashoffset: 1000; opacity: 0; } 50% { opacity: 0.3; } 100% { stroke-dashoffset: 0; opacity: 0.15; } }
+      .grid-line-workflow { stroke: #cbd5e1; stroke-width: 0.5; opacity: 0; stroke-dasharray: 5 5; stroke-dashoffset: 1000; animation: grid-draw-workflow 2s ease-out forwards; }
+      .detail-dot-workflow { fill: #94a3b8; opacity: 0; animation: grid-draw-workflow 2.4s ease-out forwards; }
+      @keyframes word-appear { 0% { opacity: 0; transform: translateY(30px) scale(0.8); filter: blur(10px); } 50% { opacity: 0.8; transform: translateY(10px) scale(0.95); filter: blur(2px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+      .corner-element-animate { position: absolute; width: 40px; height: 40px; border: 1px solid rgba(100, 116, 139, 0.2); opacity: 0; animation: word-appear 1s ease-out forwards; }
+    `}</style>
+    <svg className="pointer-events-none absolute inset-0 h-full w-full z-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="gridReactWorkflow" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(100, 116, 139, 0.15)" strokeWidth="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#gridReactWorkflow)" />
+      <line x1="0" y1="20%" x2="100%" y2="20%" className="grid-line-workflow" style={{ animationDelay: '0.5s' }} />
+      <line x1="0" y1="80%" x2="100%" y2="80%" className="grid-line-workflow" style={{ animationDelay: '1s' }} />
+      <line x1="20%" y1="0" x2="20%" y2="100%" className="grid-line-workflow" style={{ animationDelay: '1.5s' }} />
+      <line x1="80%" y1="0" x2="80%" y2="100%" className="grid-line-workflow" style={{ animationDelay: '2s' }} />
+      <line x1="50%" y1="0" x2="50%" y2="100%" className="grid-line-workflow" style={{ animationDelay: '2.5s', opacity: '0.05' }} />
+      <line x1="0" y1="50%" x2="100%" y2="50%" className="grid-line-workflow" style={{ animationDelay: '3s', opacity: '0.05' }} />
+      <circle cx="20%" cy="20%" r="1.5" className="detail-dot-workflow" style={{ animationDelay: '3s' }} />
+      <circle cx="80%" cy="20%" r="1.5" className="detail-dot-workflow" style={{ animationDelay: '3.2s' }} />
+      <circle cx="20%" cy="80%" r="1.5" className="detail-dot-workflow" style={{ animationDelay: '3.4s' }} />
+      <circle cx="80%" cy="80%" r="1.5" className="detail-dot-workflow" style={{ animationDelay: '3.6s' }} />
+      <circle cx="50%" cy="50%" r="1.2" className="detail-dot-workflow" style={{ animationDelay: '4s' }} />
+    </svg>
+
+    <div className="relative z-10 max-w-7xl mx-auto px-6">
+      {/* Corner elements */}
+      <div className="corner-element-animate top-4 right-4 sm:top-6 sm:right-6" style={{ animationDelay: '4s' }}>
+        <div className="absolute top-0 right-0 w-2 h-2 bg-slate-400 opacity-40 rounded-full"></div>
+      </div>
+      <div className="corner-element-animate top-4 left-[1%]" style={{ animationDelay: '4.2s' }}>
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-400 opacity-40 rounded-full"></div>
+      </div>
+      <div className="corner-element-animate bottom-2 right-63" style={{ animationDelay: '4.4s' }}>
+        <div className="absolute bottom-0 left-0 w-2 h-2 bg-slate-400 opacity-40 rounded-full"></div>
+      </div>
+
+      <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span className="text-xs font-bold text-[#4F46E5] uppercase tracking-wider block">
+          AUTOMATED WORKFLOW ENGINE
+        </span>
+        <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#15172B]">
+          From request to resolution.
+        </h2>
+        <p className="text-xs sm:text-sm text-[#626B80]">
+          Transparent custom stage paperless approval pipeline for SOPs
+        </p>
+      </div>
+
+      <WorkflowEngineAnimation />
+    </div>
+  </section>
+);

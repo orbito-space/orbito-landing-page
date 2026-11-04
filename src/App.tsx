@@ -1,8 +1,18 @@
-import { AboutPage } from './pages/public/AboutPage';
-import { LandingPage } from './pages/public/LandingPage';
+import React from 'react';
+import { Navbar } from './components/common/Navbar';
+import { Footer } from './components/common/Footer';
+import { LandingPage } from './pages/LandingPage';
+import { AboutPage } from './pages/AboutPage';
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isAbout = pathname === '/about';
 
-  return pathname === '/about' ? <AboutPage /> : <LandingPage />;
+  return (
+    <>
+      <Navbar />
+      {isAbout ? <AboutPage /> : <LandingPage />}
+      <Footer />
+    </>
+  );
 }
