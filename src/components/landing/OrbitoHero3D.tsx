@@ -530,12 +530,14 @@ export const OrbitoHero3D: React.FC = () => {
           <div className="absolute pointer-events-none flex flex-col items-center justify-center text-center z-10">
             <div className="px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white/90 shadow-xs flex items-center gap-2 transform -translate-y-1">
               <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
-              <span className="font-heading font-extrabold text-[12px] tracking-wider text-[#15172B]">
-                ORBITO
-              </span>
+              <img
+                src="/orbito-logo.png"
+                alt="ORBITO INTELLIGENCE"
+                className="w-20 h-auto object-contain"
+              />
             </div>
-            <span className="text-[9.5px] font-bold text-[#4F46E5] tracking-widest uppercase mt-0.5 opacity-90 drop-shadow-2xs">
-              CAMPUS OS
+            <span className="text-[8px] font-bold text-[#4F46E5] tracking-wide mt-0.5 opacity-90 drop-shadow-2xs">
+              Organisations to Operations
             </span>
           </div>
 
@@ -615,8 +617,10 @@ export const OrbitoHero3D: React.FC = () => {
       ) : (
         /* Accessible High-Fidelity CSS 3D Fallback if WebGL is unavailable */
         <div className="relative w-80 h-80 flex items-center justify-center">
-          <div className="w-48 h-48 rounded-full bg-linear-to-tr from-[#4F46E5] to-[#7C3AED] shadow-[0_0_60px_rgba(79,70,229,0.35)] flex items-center justify-center text-white border-4 border-white/60 animate-pulse">
-            <span className="font-heading font-extrabold text-2xl tracking-wider">ORBITO</span>
+          <div className="w-48 h-48 rounded-full bg-linear-to-tr from-[#4F46E5] to-[#7C3AED] shadow-[0_0_60px_rgba(79,70,229,0.35)] flex flex-col items-center justify-center text-white border-4 border-white/60 animate-pulse">
+            <span className="font-heading font-extrabold text-lg tracking-wider">ORBITO</span>
+            <span className="text-[9px] font-bold tracking-widest">INTELLIGENCE</span>
+            <span className="mt-1 text-[8px] font-medium">Organisations to Operations</span>
           </div>
           <div className="absolute w-72 h-72 rounded-full border border-indigo-400/40 border-dashed animate-spin-slow"></div>
           <div className="absolute w-88 h-88 rounded-full border border-purple-400/30 animate-spin-reverse"></div>
@@ -625,4 +629,3 @@ export const OrbitoHero3D: React.FC = () => {
     </div>
   );
 };
-

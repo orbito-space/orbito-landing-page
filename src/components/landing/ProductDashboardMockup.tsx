@@ -102,12 +102,13 @@ export const ProductDashboardMockup: React.FC = () => {
           <aside className="w-full md:w-56 bg-white border-r border-[#E5E7EB] p-4 shrink-0 flex flex-col justify-between hidden sm:flex">
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-                <div className="w-7 h-7 rounded-lg bg-linear-to-br from-[#4F46E5] to-[#7C3AED] flex items-center justify-center text-white font-black text-xs">
-                  O
-                </div>
+                <img
+                  src="/orbito-logo.png"
+                  alt="ORBITO INTELLIGENCE"
+                  className="w-14 h-auto object-contain shrink-0"
+                />
                 <div>
-                  <span className="font-heading font-extrabold text-xs text-[#15172B] block leading-tight">ORBITO</span>
-                  <span className="text-[9px] text-[#626B80] font-medium">Enterprise Campus ERP</span>
+                  <span className="text-[8px] text-[#626B80] font-medium">Organisations to Operations</span>
                 </div>
               </div>
 
