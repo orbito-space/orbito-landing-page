@@ -87,7 +87,7 @@ export const CampusExplorerSearch: React.FC = () => {
 
         <button
           onClick={() => navigate('/student/directory')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#4F46E5] hover:bg-indigo-700 shadow-xs shadow-indigo-500/20 transition-all shrink-0 self-start md:self-auto"
+          className="orbito-button orbito-button--primary shrink-0 self-start text-xs md:self-auto"
         >
           <span>Open Full Directory</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -107,8 +107,10 @@ export const CampusExplorerSearch: React.FC = () => {
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+              aria-label="Clear search"
+              className="orbito-button orbito-button--icon absolute right-2 top-1/2 h-9 min-h-9 w-9 min-w-9 -translate-y-1/2 border-transparent bg-transparent text-slate-500 hover:bg-slate-100"
             >
               <X className="w-4 h-4" />
             </button>
@@ -123,12 +125,10 @@ export const CampusExplorerSearch: React.FC = () => {
           {popularPills.map((pill, idx) => (
             <button
               key={idx}
+              type="button"
+              aria-pressed={searchQuery.toLowerCase() === pill.toLowerCase()}
               onClick={() => setSearchQuery(pill)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
-                searchQuery.toLowerCase() === pill.toLowerCase()
-                  ? 'bg-[#4F46E5] text-white border-[#4F46E5] shadow-2xs'
-                  : 'bg-slate-50 hover:bg-slate-100 text-[#626B80] border-[#E5E7EB]'
-              }`}
+              className="orbito-button orbito-button--chip"
             >
               {pill}
             </button>
@@ -203,7 +203,7 @@ export const CampusExplorerSearch: React.FC = () => {
         <span>Sample Campus Data: Provided as functional demonstration data for the university operating platform.</span>
         <button
           onClick={() => navigate('/student/directory')}
-          className="font-bold text-[#4F46E5] hover:underline flex items-center gap-1 shrink-0"
+          className="orbito-button orbito-button--text shrink-0"
         >
           <span>View All Campus Directory</span>
           <ArrowRight className="w-3 h-3" />

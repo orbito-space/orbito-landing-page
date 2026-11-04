@@ -143,12 +143,10 @@ export const WorkflowEngineAnimation: React.FC = () => {
             return (
               <button
                 key={idx}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedExample(idx)}
-                className={`p-2.5 rounded-xl text-left transition-all border text-xs flex flex-col justify-between space-y-1 ${
-                  isSelected
-                    ? 'bg-indigo-50/70 border-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                    : 'bg-slate-50 hover:bg-slate-100 border-[#E5E7EB] text-[#626B80]'
-                }`}
+                className="orbito-button orbito-button--choice w-full"
               >
                 <span className={`text-[10px] font-mono font-bold ${isSelected ? 'text-[#4F46E5]' : 'text-slate-400'}`}>
                   {ex.id}

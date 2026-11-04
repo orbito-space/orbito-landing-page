@@ -25,48 +25,40 @@ export const ProductDashboardMockup: React.FC = () => {
       {/* Role Switcher Pill Bar */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         <button
+          type="button"
+          aria-pressed={activeTab === 'student'}
           onClick={() => setActiveTab('student')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-            activeTab === 'student'
-              ? 'bg-[#4F46E5] text-white shadow-md shadow-indigo-500/20 ring-2 ring-indigo-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
-          }`}
+          className="orbito-button orbito-button--chip"
         >
           <User className="w-3.5 h-3.5" />
           <span>Student Workspace</span>
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === 'faculty'}
           onClick={() => setActiveTab('faculty')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-            activeTab === 'faculty'
-              ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20 ring-2 ring-purple-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
-          }`}
+          className="orbito-button orbito-button--chip"
         >
           <Award className="w-3.5 h-3.5" />
           <span>Faculty Suite</span>
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === 'coordinator'}
           onClick={() => setActiveTab('coordinator')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-            activeTab === 'coordinator'
-              ? 'bg-pink-600 text-white shadow-md shadow-pink-500/20 ring-2 ring-pink-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
-          }`}
+          className="orbito-button orbito-button--chip"
         >
           <Compass className="w-3.5 h-3.5" />
           <span>Coordinator Desk</span>
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === 'admin'}
           onClick={() => setActiveTab('admin')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-            activeTab === 'admin'
-              ? 'bg-[#06B6D4] text-slate-900 shadow-md shadow-cyan-500/20 ring-2 ring-cyan-600/20'
-              : 'bg-white hover:bg-slate-100 text-[#626B80] border border-[#E5E7EB]'
-          }`}
+          className="orbito-button orbito-button--chip"
         >
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Admin Engine</span>
