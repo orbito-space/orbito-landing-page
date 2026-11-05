@@ -233,7 +233,7 @@ const ContactSection = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="orbito-button orbito-button--primary"
+                      className="orbito-button bg-neutral-700 text-white hover:bg-neutral-800"
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>
