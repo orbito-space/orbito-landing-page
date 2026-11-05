@@ -30,7 +30,7 @@ const faqs = [
   {
     question: 'How does ORBITO help connect organizational workflows?',
     answer:
-      'Requests are presented through five stages—submitted, under review, verification, approved, and completed—so users can follow a process from submission to resolution.',
+      'Requests are presented through five stages-submitted, under review, verification, approved, and completed-so users can follow a process from submission to resolution.',
   },
   {
     question: 'Is ORBITO designed for educational institutions?',

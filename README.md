@@ -27,7 +27,7 @@ npm run dev      # http://localhost:5173 (auto-falls to :5174 if taken)
 ## Notes
 
 - All "Sign In" / role buttons navigate to the **frontend app** (`/login`, `/login/:role`)
-- Dev defaults to `http://localhost:5173`, prod uses same-origin paths — override via `VITE_FRONTEND_URL` if ever needed
+- Dev defaults to `http://localhost:5173`, prod uses same-origin paths - override via `VITE_FRONTEND_URL` if ever needed
 
 ## Structure
 

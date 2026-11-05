@@ -230,7 +230,7 @@ export const AboutPage: React.FC = () => {
               </h1>
               <p className="mt-5 font-heading text-xl font-semibold tracking-tight text-[#343957] sm:text-2xl">Organisations to Operations.</p>
               <p className="mt-6 max-w-xl text-[15px] leading-7 text-[#626B80] sm:text-base">
-                Every organisation is a network of people, information, processes, and decisions. We believe those parts should work together—not make work harder.
+                Every organisation is a network of people, information, processes, and decisions. We believe those parts should work together-not make work harder.
               </p>
               <a href="#challenge" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#4F46E5] transition-all hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
                 Discover why connection matters <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ export const AboutPage: React.FC = () => {
                   Organisations already use software for records, communication, workflows, reporting, and decision-making. Yet these systems often operate in isolation.
                 </p>
                 <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-[15px]">
-                  Valuable time goes into managing the gaps—while scattered information makes the complete picture harder to see.
+                  Valuable time goes into managing the gaps-while scattered information makes the complete picture harder to see.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-[#1c2038] p-3 sm:p-5">
