@@ -66,7 +66,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section className="relative w-full bg-white py-16 sm:py-20 md:py-24 text-black">
+    <section className="relative w-full bg-white py-16 sm:py-20 md:py-24 text-black border-t border-[#E5E7EB]">
       {/* Full-width animated grid background */}
       <style>{`
         @keyframes grid-draw-contact { 0% { stroke-dashoffset: 1000; opacity: 0; } 50% { opacity: 0.3; } 100% { stroke-dashoffset: 0; opacity: 0.15; } }
@@ -230,10 +230,10 @@ const ContactSection = () => {
                   </div>
 
                   <div>
-                    <button 
-                      type="submit" 
+                    <button
+                      type="submit"
                       disabled={isSubmitting}
-                      className={`inline-flex items-center justify-center rounded-md bg-neutral-700 text-white px-6 py-3 text-sm font-medium hover:bg-neutral-800 transition shadow-sm ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                      className="orbito-button orbito-button--primary"
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>

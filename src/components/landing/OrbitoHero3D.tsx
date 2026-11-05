@@ -95,7 +95,7 @@ export const OrbitoHero3D: React.FC = () => {
     let height = container.clientHeight || 520;
 
     const camera = new THREE.PerspectiveCamera(isMobile ? 42 : 36, width / height, 0.1, 100);
-    camera.position.set(0, 0.5, isMobile ? 12.8 : 10.9);
+    camera.position.set(0, 0.5, isMobile ? 13.4 : 14.2);
 
     const renderer = new THREE.WebGLRenderer({
       canvas,

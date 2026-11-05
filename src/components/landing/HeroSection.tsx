@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
                 href="#showcase"
-                className="orbito-button orbito-button--primary px-6"
+                className="orbito-button orbito-button--primary"
               >
                 <span>Explore ORBITO INTELLIGENCE</span>
                 <ArrowRight className="w-4 h-4" />
@@ -82,7 +82,7 @@ export const HeroSection: React.FC = () => {
 
               <button
                 onClick={() => navigate('/login')}
-                className="orbito-button orbito-button--secondary px-6"
+                className="orbito-button orbito-button--secondary"
               >
                 <Lock className="w-4 h-4 text-[#626B80]" />
                 <span>Sign In</span>

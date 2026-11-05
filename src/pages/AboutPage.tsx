@@ -141,8 +141,8 @@ function FragmentationIllustration() {
           <stop offset="1" stopColor="#c4b5fd" />
         </linearGradient>
       </defs>
-      <text x="40" y="38" fill="#a5b4fc" fontSize="10" fontWeight="700" letterSpacing="2">IN ISOLATION</text>
-      <text x="457" y="38" fill="#c7d2fe" fontSize="10" fontWeight="700" letterSpacing="2">IN CONNECTION</text>
+      <text x="40" y="38" fill="#4f46e5" fontSize="10" fontWeight="700" letterSpacing="2">IN ISOLATION</text>
+      <text x="457" y="38" fill="#7c3aed" fontSize="10" fontWeight="700" letterSpacing="2">IN CONNECTION</text>
       <g fill="none" stroke="#64748b" strokeOpacity=".65" strokeDasharray="4 7" strokeWidth="1.5">
         <path d="M135 105 283 168" /><path d="m140 175 143-7" /><path d="m140 245 143-70" />
       </g>
@@ -178,9 +178,9 @@ function FragmentationIllustration() {
         <Activity x="577" y="143" width="20" height="20" color="#4f46e5" />
         <path d="M545 194h15l8-12 10 24 9-16h28" fill="none" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      <text x="306" y="239" textAnchor="middle" fill="#c7d2fe" fontSize="10" fontWeight="600">connection</text>
-      <text x="465" y="253" textAnchor="middle" fill="#c7d2fe" fontSize="10" fontWeight="600">shared operations</text>
-      <text x="587" y="253" textAnchor="middle" fill="#c7d2fe" fontSize="10" fontWeight="600">useful insight</text>
+      <text x="306" y="239" textAnchor="middle" fill="#4f46e5" fontSize="10" fontWeight="600">connection</text>
+      <text x="465" y="253" textAnchor="middle" fill="#4f46e5" fontSize="10" fontWeight="600">shared operations</text>
+      <text x="587" y="253" textAnchor="middle" fill="#4f46e5" fontSize="10" fontWeight="600">useful insight</text>
     </svg>
   );
 }
@@ -214,7 +214,7 @@ export const AboutPage: React.FC = () => {
       <main>
         <section className="relative isolate overflow-hidden border-b border-[#E5E7EB]">
           <div className="absolute -right-36 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-indigo-200/30 blur-3xl" aria-hidden="true" />
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-[.9fr_1.1fr] lg:gap-8 lg:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-8 lg:pb-24 lg:pt-12">
             <div className="animate-fade-in">
               <p className="mb-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.18em] text-[#626B80]">
                 <a href="/" className="transition-colors hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-indigo-600">Home</a>
@@ -242,26 +242,26 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
 
-        <section id="challenge" className="scroll-mt-20 bg-[#15172B] text-white">
+        <section id="challenge" className="scroll-mt-20 border-y border-[#E5E7EB] bg-[#F8FAFC]">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
             <div className="grid gap-10 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:gap-16">
               <div>
-                <p className="mb-4 text-[11px] font-bold uppercase tracking-[.2em] text-indigo-300">The challenge</p>
-                <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                <p className="mb-4 text-[11px] font-bold uppercase tracking-[.2em] text-[#4F46E5]">The challenge</p>
+                <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-[#15172B] sm:text-4xl">
                   The problem isn&apos;t a lack of software. It&apos;s the lack of connection between systems.
                 </h2>
-                <p className="mt-6 text-sm leading-7 text-slate-300 sm:text-[15px]">
+                <p className="mt-6 text-sm leading-7 text-[#626B80] sm:text-[15px]">
                   Organisations already use software for records, communication, workflows, reporting, and decision-making. Yet these systems often operate in isolation.
                 </p>
-                <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-[15px]">
+                <p className="mt-3 text-sm leading-7 text-[#626B80] sm:text-[15px]">
                   Valuable time goes into managing the gaps-while scattered information makes the complete picture harder to see.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#1c2038] p-3 sm:p-5">
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-sm sm:p-5">
                 <FragmentationIllustration />
               </div>
             </div>
-            <ul className="mt-12 grid gap-x-8 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="mt-12 grid gap-x-8 gap-y-5 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2 lg:grid-cols-5">
               {[
                 'Information duplicated across spreadsheets',
                 'Manual coordination between teams',
@@ -269,8 +269,8 @@ export const AboutPage: React.FC = () => {
                 'Fragmented information obscuring decisions',
                 'Disconnected tools adding complexity'
               ].map(item => (
-                <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-300">
-                  <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-400/15 text-indigo-300">
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#626B80]">
+                  <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
                     <Check className="h-2.5 w-2.5" aria-hidden="true" />
                   </span>
                   {item}
@@ -424,19 +424,17 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-[#171936] text-white">
-          <div className="absolute -right-24 -top-52 -z-10 h-[430px] w-[430px] rounded-full border border-indigo-300/10" aria-hidden="true" />
-          <div className="absolute -right-8 -top-36 -z-10 h-[300px] w-[300px] rounded-full border border-indigo-300/10" aria-hidden="true" />
+        <section className="border-t border-[#E5E7EB] bg-[#F0EDFF]">
           <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-14 sm:px-6 sm:py-16 md:flex-row md:items-center md:justify-between lg:py-20">
             <div>
               <div className="flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-indigo-300" aria-hidden="true" />
-                <p className="text-xs font-bold uppercase tracking-[.2em] text-indigo-200">ORBITO Intelligence</p>
+                <Sparkles className="h-5 w-5 text-[#4F46E5]" aria-hidden="true" />
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#4F46E5]">ORBITO Intelligence</p>
               </div>
-              <h2 className="mt-5 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Organisations to Operations.</h2>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">Better operations begin with better connections.</p>
+              <h2 className="mt-5 font-heading text-3xl font-semibold tracking-tight text-[#15172B] sm:text-4xl">Organisations to Operations.</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#626B80]">Better operations begin with better connections.</p>
             </div>
-            <a href="/#platform" className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#25234c] transition-colors hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <a href="/#platform" className="orbito-button orbito-button--primary inline-flex w-fit items-center gap-2">
               Explore the platform <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
