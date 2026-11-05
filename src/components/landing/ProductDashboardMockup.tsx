@@ -27,7 +27,6 @@ export const ProductDashboardMockup: React.FC = () => {
           type="button"
           aria-pressed={activeTab === 'student'}
           onClick={() => setActiveTab('student')}
-          aria-pressed={activeTab === 'student'}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'student'
               ? 'bg-[#4F46E5] text-white shadow-sm'
@@ -42,7 +41,6 @@ export const ProductDashboardMockup: React.FC = () => {
           type="button"
           aria-pressed={activeTab === 'faculty'}
           onClick={() => setActiveTab('faculty')}
-          aria-pressed={activeTab === 'faculty'}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'faculty'
               ? 'bg-[#4F46E5] text-white shadow-sm'
@@ -57,7 +55,6 @@ export const ProductDashboardMockup: React.FC = () => {
           type="button"
           aria-pressed={activeTab === 'coordinator'}
           onClick={() => setActiveTab('coordinator')}
-          aria-pressed={activeTab === 'coordinator'}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'coordinator'
               ? 'bg-[#4F46E5] text-white shadow-sm'
@@ -72,7 +69,6 @@ export const ProductDashboardMockup: React.FC = () => {
           type="button"
           aria-pressed={activeTab === 'admin'}
           onClick={() => setActiveTab('admin')}
-          aria-pressed={activeTab === 'admin'}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'admin'
               ? 'bg-[#4F46E5] text-white shadow-sm'

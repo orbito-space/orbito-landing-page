@@ -124,7 +124,6 @@ export const CampusExplorerSearch: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              type="button"
               aria-label="Clear search"
               className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
             >
