@@ -3,7 +3,7 @@
 // from the same domain so paths stay relative. Override via VITE_FRONTEND_URL.
 const FRONTEND_URL = (
   import.meta.env.VITE_FRONTEND_URL ??
-  (import.meta.env.DEV ? 'http://localhost:5173' : '')
+  (import.meta.env.DEV ? 'https://access.orbito.space' : '')
 ).replace(/\/$/, '');
 
 // Drop-in replacement for react-router's useNavigate so components can keep

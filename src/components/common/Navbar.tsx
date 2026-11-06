@@ -108,7 +108,7 @@ export const Navbar: React.FC = () => {
             Sign In
           </button>
           <button
-            onClick={() => navigate('/login/student')}
+            onClick={() => navigate('/login')}
             className="orbito-button orbito-button--primary orbito-button--sm group/cta"
           >
             <span>Get Started</span>
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
                 Sign In
               </button>
               <button
-                onClick={() => { setMobileMenuOpen(false); navigate('/login/student'); }}
+                onClick={() => { setMobileMenuOpen(false); navigate('/login'); }}
                 className="orbito-button orbito-button--primary min-h-11 flex-1 text-xs"
               >
                 Get Started
